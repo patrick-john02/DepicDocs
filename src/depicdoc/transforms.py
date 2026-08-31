@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+from depicdoc.segmenter.segmenter import DocumentSegmenter
+from depicdoc.tables.html_parser import parse_html_table
+from depicdoc.tables.linearizer import linearize_table
+from depicdoc.tables.markdown_parser import parse_markdown_table
+
+
+def linearize_document(
+    text: str,
+    include_header_summary: bool = True,
+    separator: str = " | ",
+    kv_separator: str = ": ",
+    row_separator: str = "\n",
+    skip_empty_cells: bool = True,
+) -> str:
+    if not text or not text.strip():
+        return ""
+
+    segmenter = DocumentSegmenter(merge_consecutive_text=False)
+    segments = segmenter.segment(text)
+
+    output_blocks: list[str] = []
+
+    for seg in segments:
+        if seg.type == "table":
+            table_data = parse_markdown_table(seg.raw_text)
+            if table_data and table_data.rows:
+                linearized = linearize_table(
+                    table_data,
+                    separator=separator,
+                    kv_separator=kv_separator,
+                    row_separator=row_separator,
+                    skip_empty_cells=skip_empty_cells,
+                    include_header_summary=include_header_summary,
+                )
+                output_blocks.append(linearized)
+            else:
+                output_blocks.append(seg.raw_text)
+
+        elif seg.type == "html_table":
+            table_data = parse_html_table(seg.raw_text)
+            if table_data and table_data.rows:
+                linearized = linearize_table(
+                    table_data,
+                    separator=separator,
+                    kv_separator=kv_separator,
+                    row_separator=row_separator,
+                    skip_empty_cells=skip_empty_cells,
+                    include_header_summary=include_header_summary,
+                )
+                output_blocks.append(linearized)
+            else:
+                output_blocks.append(seg.raw_text)
+
+        else:
+            output_blocks.append(seg.raw_text)
+
+    return "\n\n".join(output_blocks)
