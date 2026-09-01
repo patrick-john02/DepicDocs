@@ -14,17 +14,6 @@
 
 Install DepicDocs using `pip` or `uv`:
 
-```bash
-# Core package
-pip install depicdocs
-
-# Or with uv
-uv add depicdocs
-
-# With LangChain & LlamaIndex integrations
-pip install "depicdocs[integrations]"
-```
-
 For local development or direct git install:
 ```bash
 uv add "depicdocs @ git+https://github.com/patrick-john02/DepicDocs.git"
