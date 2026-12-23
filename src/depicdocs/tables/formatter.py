@@ -41,14 +41,18 @@ class TableFormatter:
         table_str: str,
         metadata: dict[str, Any] | None = None,
     ) -> list[ProcessedChunk]:
-        table_data = self.parse_any_table(table_str)
+        stripped = table_str.strip()
+        if not stripped:
+            return []
+
+        table_data = self.parse_any_table(stripped)
         if not table_data or not table_data.rows:
             return [
                 ProcessedChunk(
                     chunk_type="table",
-                    content=table_str.strip(),
-                    raw_content=table_str.strip(),
-                    metadata=metadata or {},
+                    content=stripped,
+                    raw_content=stripped,
+                    metadata={**(metadata or {}), "parse_status": "failed"},
                 )
             ]
 

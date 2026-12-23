@@ -58,7 +58,6 @@ def test_process_is_deterministic(document):
     assert [chunk.to_dict() for chunk in pipeline.process(document)] == expected
 
 
-@pytest.mark.xfail(reason="C12: Empty chunks can escape the pipeline", raises=AssertionError)
 @given(documents())
 @example("```\nx\n\n\n\ny\n```")
 def test_pipeline_produces_no_empty_chunks(document):

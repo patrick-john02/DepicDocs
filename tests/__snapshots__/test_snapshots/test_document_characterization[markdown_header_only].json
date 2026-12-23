@@ -4,7 +4,8 @@
       "chunk_type": "table",
       "content": "| Item | Reading |\n| --- | --- |",
       "metadata": {
-        "heading_path": ""
+        "heading_path": "",
+        "parse_status": "failed"
       },
       "raw_content": "| Item | Reading |\n| --- | --- |"
     }
@@ -15,7 +16,8 @@
       "chunk_type": "table",
       "content": "| Item | Reading |\n| --- | --- |",
       "metadata": {
-        "heading_path": ""
+        "heading_path": "",
+        "parse_status": "failed"
       },
       "raw_content": "| Item | Reading |\n| --- | --- |"
     }

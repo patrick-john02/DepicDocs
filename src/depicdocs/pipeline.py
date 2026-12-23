@@ -138,7 +138,7 @@ class DepicPipeline:
                         )
                     )
 
-        return results
+        return [chunk for chunk in results if chunk.content.strip()]
 
     async def aprocess(self, text: str) -> list[ProcessedChunk]:
         if not text or not text.strip():
@@ -209,7 +209,7 @@ class DepicPipeline:
                         )
                     )
 
-        return results
+        return [chunk for chunk in results if chunk.content.strip()]
 
     def process_to_langchain(self, text: str) -> list[Document]:
         from depicdocs.integrations.langchain import to_langchain_documents

@@ -2,7 +2,21 @@ from __future__ import annotations
 
 import pytest
 
+from depicdocs.models import ProcessedChunk
 from depicdocs.pipeline import DepicPipeline
+
+
+@pytest.mark.asyncio
+async def test_pipeline_filters_empty_chunks_in_both_modes(monkeypatch):
+    pipeline = DepicPipeline()
+    monkeypatch.setattr(
+        pipeline.table_formatter,
+        "format_chunk",
+        lambda *args, **kwargs: [ProcessedChunk("table", " ", " ")],
+    )
+    text = "| Item |\n|---|\n| Alpha |"
+    assert pipeline.process(text) == []
+    assert await pipeline.aprocess(text) == []
 
 
 def test_pipeline_synchronous_processing():

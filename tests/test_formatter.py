@@ -72,12 +72,12 @@ def test_table_row_chunking():
 
 def test_empty_and_malformed_table_fallback():
     formatter = TableFormatter()
-    empty_chunks = formatter.format_chunk("")
-    assert len(empty_chunks) == 1
-    assert empty_chunks[0].content == ""
+    assert formatter.format_chunk("") == []
+    assert formatter.format_chunk("  \n  ") == []
 
     malformed = "not really a table"
     chunks = formatter.format_chunk(malformed, metadata={"element": "raw"})
     assert len(chunks) == 1
     assert chunks[0].content == "not really a table"
     assert chunks[0].raw_content == "not really a table"
+    assert chunks[0].metadata == {"element": "raw", "parse_status": "failed"}
