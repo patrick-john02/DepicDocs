@@ -12,9 +12,22 @@
         ]
       },
       "raw_content": "| Item |\n| --- |\n| First |"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: Second",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| Second |"
     }
   ],
-  "linearized": "[Columns: Item]\nItem: First",
+  "linearized": "[Columns: Item]\nItem: First\n\n[Columns: Item]\nItem: Second",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
@@ -28,17 +41,40 @@
         ]
       },
       "raw_content": "| Item |\n| --- |\n| First |"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: Second",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| Second |"
     }
   ],
   "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><tr><th>Item</th></tr><tr><td>First</td></tr></table>",
+      "start_line": 1,
+      "type": "html_table"
+    },
     {
       "end_line": 2,
       "metadata": {
         "element": "html_table",
         "heading_path": ""
       },
-      "raw_text": "<table><tr><th>Item</th></tr><tr><td>First</td></tr></table>\n<table><tr><th>Item</th></tr><tr><td>Second</td></tr></table>",
-      "start_line": 1,
+      "raw_text": "<table><tr><th>Item</th></tr><tr><td>Second</td></tr></table>",
+      "start_line": 2,
       "type": "html_table"
     }
   ]

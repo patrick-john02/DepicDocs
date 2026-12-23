@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import logging
 import re
+from bisect import bisect_right
+from collections.abc import Iterator
+from html.parser import HTMLParser
 from typing import Any
 
 from markdown_it import MarkdownIt
@@ -24,10 +27,36 @@ DEFAULT_DIAGRAM_LANGUAGES: set[str] = {
     "nomnoml",
 }
 
-HTML_TABLE_PATTERN = re.compile(r"<\s*table[^>]*>[\s\S]*?<\s*/\s*table\s*>", re.IGNORECASE)
+HTML_TABLE_PATTERN = re.compile(r"<table(?=[\s/>])", re.IGNORECASE)
 HTML_IMAGE_PATTERN = re.compile(r"<\s*img\b[^>]*>", re.IGNORECASE)
 HTML_IMG_SRC_PATTERN = re.compile(r'src=["\'](.*?)["\']', re.IGNORECASE)
 HTML_IMG_ALT_PATTERN = re.compile(r'alt=["\'](.*?)["\']', re.IGNORECASE)
+
+
+class _HTMLTableScanner(HTMLParser):
+    """Track outer table boundaries without matching tags inside comments or attributes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.depth = 0
+        self.start = (0, 0)
+        self.tables: list[tuple[tuple[int, int], tuple[int, int]]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "table":
+            if self.depth == 0:
+                self.start = self.getpos()
+            self.depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "table" and self.depth:
+            self.depth -= 1
+            if not self.depth:
+                self.tables.append((self.start, self.getpos()))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        # Self-closing table tags have no rows to isolate.
+        pass
 
 
 class DocumentSegmenter:
@@ -166,55 +195,10 @@ class DocumentSegmenter:
                 continue
 
             if token.type == "html_block":
-                start_l, end_l = self._get_token_lines(token, lines)
-                content = token.content or self._slice_lines(lines, start_l, end_l)
-
-                if HTML_TABLE_PATTERN.search(content):
-                    raw_segments.append(
-                        DocumentSegment(
-                            type="html_table",
-                            raw_text=content.strip(),
-                            start_line=start_l + 1,
-                            end_line=end_l,
-                            metadata={
-                                "element": "html_table",
-                                "heading_path": self._current_heading_path(heading_stack),
-                            },
-                        )
-                    )
-                elif HTML_IMAGE_PATTERN.search(content):
-                    img_match = HTML_IMAGE_PATTERN.search(content)
-                    tag = img_match.group(0) if img_match else ""
-                    src_match = HTML_IMG_SRC_PATTERN.search(tag)
-                    alt_match = HTML_IMG_ALT_PATTERN.search(tag)
-                    raw_segments.append(
-                        DocumentSegment(
-                            type="image",
-                            raw_text=content.strip(),
-                            start_line=start_l + 1,
-                            end_line=end_l,
-                            metadata={
-                                "element": "html_image",
-                                "src": src_match.group(1) if src_match else "",
-                                "alt": alt_match.group(1) if alt_match else "",
-                                "heading_path": self._current_heading_path(heading_stack),
-                            },
-                        )
-                    )
-                else:
-                    raw_segments.append(
-                        DocumentSegment(
-                            type="text",
-                            raw_text=content.strip(),
-                            start_line=start_l + 1,
-                            end_line=end_l,
-                            metadata={
-                                "element": "html_block",
-                                "heading_path": self._current_heading_path(heading_stack),
-                            },
-                        )
-                    )
-                i += 1
+                html_segments, i = self._segment_html_block(
+                    tokens, i, lines, self._current_heading_path(heading_stack)
+                )
+                raw_segments.extend(html_segments)
                 continue
 
             if token.type == "paragraph_open":
@@ -355,6 +339,152 @@ class DocumentSegmenter:
             segments = self._merge_consecutive_text_segments(segments)
 
         return segments
+
+    def _segment_html_block(
+        self, tokens: list[Token], index: int, lines: list[str], heading_path: str
+    ) -> tuple[list[DocumentSegment], int]:
+        token = tokens[index]
+        start, end = self._get_token_lines(token, lines)
+        next_index = index + 1
+        if start == end:
+            return [], next_index
+
+        content = token.content or self._slice_lines(lines, start, end)
+        if not HTML_TABLE_PATTERN.search(content):
+            return [self._html_text_segment(content, start + 1, end, heading_path)], next_index
+
+        scanner = _HTMLTableScanner()
+        scanner.feed(content)
+        if scanner.depth:
+            # A CommonMark HTML block can stop at a blank line inside a table.
+            completed = len(scanner.tables)
+            recovered_end = end
+            for line_index, line in self._html_scan_lines(
+                lines, tokens, next_index, end, len(lines)
+            ):
+                scanner.feed(line)
+                if len(scanner.tables) > completed:
+                    completed = len(scanner.tables)
+                    recovered_end = line_index + 1
+                if not scanner.depth:
+                    break
+
+            if recovered_end > end:
+                original_end = end
+                end = recovered_end
+                # Preserve any trailing lines owned by a token that crosses the boundary.
+                while next_index < len(tokens):
+                    line_map = tokens[next_index].map
+                    if line_map is not None:
+                        if line_map[0] >= end:
+                            break
+                        end = max(end, line_map[1])
+                    next_index += 1
+                content = self._slice_lines(lines, start, end)
+                # Rebuild through the full extent of the consumed tokens.
+                scanner = _HTMLTableScanner()
+                scanner.feed(self._slice_lines(lines, start, original_end) + "\n")
+                for _, line in self._html_scan_lines(lines, tokens, index + 1, original_end, end):
+                    scanner.feed(line)
+
+        line_offsets = [0, *(match.end() for match in re.finditer("\n", content))]
+        segments: list[DocumentSegment] = []
+        cursor = 0
+        for table_start, close_tag in scanner.tables:
+            left = line_offsets[table_start[0] - 1] + table_start[1]
+            closing_offset = line_offsets[close_tag[0] - 1] + close_tag[1]
+            right = content.index(">", closing_offset) + 1
+            piece = self._html_text_piece(content, cursor, left, line_offsets, start, heading_path)
+            if piece is not None:
+                segments.append(piece)
+            segments.append(
+                DocumentSegment(
+                    "html_table",
+                    content[left:right],
+                    start + table_start[0],
+                    start + bisect_right(line_offsets, right - 1),
+                    {"element": "html_table", "heading_path": heading_path},
+                )
+            )
+            cursor = right
+
+        tail = self._html_text_piece(
+            content, cursor, len(content), line_offsets, start, heading_path
+        )
+        if tail is not None:
+            if scanner.depth:
+                tail.metadata["unclosed_table"] = True
+            segments.append(tail)
+        return segments, next_index
+
+    def _html_scan_lines(
+        self, lines: list[str], tokens: list[Token], token_index: int, start: int, end: int
+    ) -> Iterator[tuple[int, str]]:
+        fence_end = start
+        for line_index in range(start, end):
+            while token_index < len(tokens):
+                token = tokens[token_index]
+                line_map = token.map
+                if line_map is not None:
+                    if line_map[0] > line_index:
+                        break
+                    if token.type == "fence":
+                        fence_end = line_map[1]
+                token_index += 1
+
+            # Fence contents remain in the source slice, but cannot close a table.
+            yield line_index, "\n" if line_index < fence_end else lines[line_index] + "\n"
+
+    def _html_text_piece(
+        self,
+        content: str,
+        left: int,
+        right: int,
+        line_offsets: list[int],
+        block_start: int,
+        heading_path: str,
+    ) -> DocumentSegment | None:
+        piece = content[left:right]
+        stripped = piece.strip()
+        if not stripped:
+            return None
+        start = left + len(piece) - len(piece.lstrip())
+        end = left + len(piece.rstrip()) - 1
+        return self._html_text_segment(
+            stripped,
+            block_start + bisect_right(line_offsets, start),
+            block_start + bisect_right(line_offsets, end),
+            heading_path,
+        )
+
+    def _html_text_segment(
+        self, content: str, start: int, end: int, heading_path: str
+    ) -> DocumentSegment:
+        image = HTML_IMAGE_PATTERN.search(content)
+        if image is None:
+            return DocumentSegment(
+                "text",
+                content.strip(),
+                start,
+                end,
+                {"element": "html_block", "heading_path": heading_path},
+            )
+
+        tag = image.group()
+        src = HTML_IMG_SRC_PATTERN.search(tag)
+        alt = HTML_IMG_ALT_PATTERN.search(tag)
+        return DocumentSegment(
+            "image",
+            content.strip(),
+            start,
+            end,
+            {
+                "element": "html_image",
+                "src": src.group(1) if src else "",
+                "alt": alt.group(1) if alt else "",
+                "heading_path": heading_path,
+            },
+        )
 
     def _get_token_lines(self, token: Token, lines: list[str]) -> tuple[int, int]:
         if token.map:

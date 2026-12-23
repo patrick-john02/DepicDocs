@@ -1,21 +1,14 @@
 {
   "chunks": [
     {
-      "chunk_type": "table",
-      "content": "[Columns: Item]\nItem: Inside",
+      "chunk_type": "text",
+      "content": "<div>Before</div>",
       "metadata": {
-        "col_count": 1,
-        "heading_path": "",
-        "row_count": 1,
-        "table_columns": [
-          "Item"
-        ]
+        "element": "html_block",
+        "heading_path": ""
       },
-      "raw_content": "| Item |\n| --- |\n| Inside |"
-    }
-  ],
-  "linearized": "[Columns: Item]\nItem: Inside",
-  "row_limited_chunks": [
+      "raw_content": "<div>Before</div>"
+    },
     {
       "chunk_type": "table",
       "content": "[Columns: Item]\nItem: Inside",
@@ -28,18 +21,81 @@
         ]
       },
       "raw_content": "| Item |\n| --- |\n| Inside |"
+    },
+    {
+      "chunk_type": "text",
+      "content": "<p>After</p>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<p>After</p>"
+    }
+  ],
+  "linearized": "<div>Before</div>\n\n[Columns: Item]\nItem: Inside\n\n<p>After</p>",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "text",
+      "content": "<div>Before</div>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<div>Before</div>"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: Inside",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| Inside |"
+    },
+    {
+      "chunk_type": "text",
+      "content": "<p>After</p>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<p>After</p>"
     }
   ],
   "segments": [
     {
-      "end_line": 3,
+      "end_line": 1,
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_text": "<div>Before</div>",
+      "start_line": 1,
+      "type": "text"
+    },
+    {
+      "end_line": 2,
       "metadata": {
         "element": "html_table",
         "heading_path": ""
       },
-      "raw_text": "<div>Before</div>\n<table><tr><th>Item</th></tr><tr><td>Inside</td></tr></table>\n<p>After</p>",
-      "start_line": 1,
+      "raw_text": "<table><tr><th>Item</th></tr><tr><td>Inside</td></tr></table>",
+      "start_line": 2,
       "type": "html_table"
+    },
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_text": "<p>After</p>",
+      "start_line": 3,
+      "type": "text"
     }
   ]
 }

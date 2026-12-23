@@ -1,65 +1,45 @@
 {
   "chunks": [
     {
-      "chunk_type": "text",
-      "content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>",
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: First\nItem: Second",
       "metadata": {
-        "element": "html_block",
-        "heading_path": ""
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item"
+        ]
       },
-      "raw_content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>"
-    },
-    {
-      "chunk_type": "text",
-      "content": "<tr><td>Second</td></tr>\n</table>",
-      "metadata": {
-        "element": "html_block",
-        "heading_path": ""
-      },
-      "raw_content": "<tr><td>Second</td></tr>\n</table>"
+      "raw_content": "| Item |\n| --- |\n| First |\n| Second |"
     }
   ],
-  "linearized": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>\n\n<tr><td>Second</td></tr>\n</table>",
+  "linearized": "[Columns: Item]\nItem: First\nItem: Second",
   "row_limited_chunks": [
     {
-      "chunk_type": "text",
-      "content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>",
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: First\nItem: Second",
       "metadata": {
-        "element": "html_block",
-        "heading_path": ""
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item"
+        ]
       },
-      "raw_content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>"
-    },
-    {
-      "chunk_type": "text",
-      "content": "<tr><td>Second</td></tr>\n</table>",
-      "metadata": {
-        "element": "html_block",
-        "heading_path": ""
-      },
-      "raw_content": "<tr><td>Second</td></tr>\n</table>"
+      "raw_content": "| Item |\n| --- |\n| First |\n| Second |"
     }
   ],
   "segments": [
     {
-      "end_line": 3,
-      "metadata": {
-        "element": "html_block",
-        "heading_path": ""
-      },
-      "raw_text": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>",
-      "start_line": 1,
-      "type": "text"
-    },
-    {
       "end_line": 6,
       "metadata": {
-        "element": "html_block",
+        "element": "html_table",
         "heading_path": ""
       },
-      "raw_text": "<tr><td>Second</td></tr>\n</table>",
-      "start_line": 5,
-      "type": "text"
+      "raw_text": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>\n\n<tr><td>Second</td></tr>\n</table>",
+      "start_line": 1,
+      "type": "html_table"
     }
   ]
 }
