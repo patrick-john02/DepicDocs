@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "depicdocs"
-version = "0.2.0.dev0"
+version = "0.2.0.dev1"
 description = "Deterministic table normalization, linearization, and structure-aware chunking for RAG ingestion."
 readme = "README.md"
 license = "MIT"
