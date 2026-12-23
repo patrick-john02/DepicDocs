@@ -38,21 +38,18 @@ class _HTMLTableScanner(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__()
-        self.depth = 0
-        self.start = (0, 0)
+        self.open_tables: list[tuple[int, int]] = []
         self.tables: list[tuple[tuple[int, int], tuple[int, int]]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "table":
-            if self.depth == 0:
-                self.start = self.getpos()
-            self.depth += 1
+            self.open_tables.append(self.getpos())
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "table" and self.depth:
-            self.depth -= 1
-            if not self.depth:
-                self.tables.append((self.start, self.getpos()))
+        if tag == "table" and self.open_tables:
+            start = self.open_tables.pop()
+            if not self.open_tables:
+                self.tables.append((start, self.getpos()))
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         # Self-closing table tags have no rows to isolate.
@@ -84,6 +81,7 @@ class DocumentSegmenter:
 
         raw_segments: list[DocumentSegment] = []
         heading_stack: list[tuple[int, str]] = []
+        unclosed_tables: set[tuple[int, int]] = set()
 
         i = 0
         while i < len(tokens):
@@ -196,7 +194,7 @@ class DocumentSegmenter:
 
             if token.type == "html_block":
                 html_segments, i = self._segment_html_block(
-                    tokens, i, lines, self._current_heading_path(heading_stack)
+                    tokens, i, lines, self._current_heading_path(heading_stack), unclosed_tables
                 )
                 raw_segments.extend(html_segments)
                 continue
@@ -341,7 +339,12 @@ class DocumentSegmenter:
         return segments
 
     def _segment_html_block(
-        self, tokens: list[Token], index: int, lines: list[str], heading_path: str
+        self,
+        tokens: list[Token],
+        index: int,
+        lines: list[str],
+        heading_path: str,
+        unclosed_tables: set[tuple[int, int]],
     ) -> tuple[list[DocumentSegment], int]:
         token = tokens[index]
         start, end = self._get_token_lines(token, lines)
@@ -355,7 +358,11 @@ class DocumentSegmenter:
 
         scanner = _HTMLTableScanner()
         scanner.feed(content)
-        if scanner.depth:
+        if scanner.open_tables:
+            opening_line, column = scanner.open_tables[0]
+            if (start + opening_line, column) in unclosed_tables:
+                return self._html_segments(content, start, heading_path, scanner), next_index
+
             # A CommonMark HTML block can stop at a blank line inside a table.
             completed = len(scanner.tables)
             recovered_end = end
@@ -366,9 +373,11 @@ class DocumentSegmenter:
                 if len(scanner.tables) > completed:
                     completed = len(scanner.tables)
                     recovered_end = line_index + 1
-                if not scanner.depth:
+                if not scanner.open_tables:
                     break
 
+            # Openings still stacked at EOF cannot close when encountered again.
+            unclosed_tables.update((start + line, col) for line, col in scanner.open_tables)
             if recovered_end > end:
                 original_end = end
                 end = recovered_end
@@ -387,6 +396,11 @@ class DocumentSegmenter:
                 for _, line in self._html_scan_lines(lines, tokens, index + 1, original_end, end):
                     scanner.feed(line)
 
+        return self._html_segments(content, start, heading_path, scanner), next_index
+
+    def _html_segments(
+        self, content: str, start: int, heading_path: str, scanner: _HTMLTableScanner
+    ) -> list[DocumentSegment]:
         line_offsets = [0, *(match.end() for match in re.finditer("\n", content))]
         segments: list[DocumentSegment] = []
         cursor = 0
@@ -412,10 +426,10 @@ class DocumentSegmenter:
             content, cursor, len(content), line_offsets, start, heading_path
         )
         if tail is not None:
-            if scanner.depth:
+            if scanner.open_tables:
                 tail.metadata["unclosed_table"] = True
             segments.append(tail)
-        return segments, next_index
+        return segments
 
     def _html_scan_lines(
         self, lines: list[str], tokens: list[Token], token_index: int, start: int, end: int

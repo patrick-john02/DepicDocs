@@ -230,3 +230,23 @@ def test_html_recovery_preserves_markdown_lines_inside_a_cell():
     assert "**wrapped**" in segments[0].raw_text
     assert "continued" in segments[0].raw_text
     assert segments[1].raw_text == "# After"
+
+
+def test_unclosed_tables_do_not_repeat_lookahead(monkeypatch):
+    from depicdocs.segmenter.segmenter import _HTMLTableScanner
+
+    feed = _HTMLTableScanner.feed
+    calls = 0
+
+    def counted_feed(scanner, line):
+        nonlocal calls
+        calls += 1
+        feed(scanner, line)
+
+    monkeypatch.setattr(_HTMLTableScanner, "feed", counted_feed)
+    text = "<table>\n\n" * 40 + "</table>"
+    segments = segment_document(text, merge_consecutive_text=False)
+    assert len(segments) == 40
+    assert all(seg.metadata["unclosed_table"] for seg in segments[:-1])
+    assert segments[-1].type == "html_table"
+    assert calls <= 4 * len(segments)
