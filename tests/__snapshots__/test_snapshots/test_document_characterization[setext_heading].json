@@ -1,0 +1,68 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "text",
+      "content": "Inventory\n=========",
+      "metadata": {
+        "element": "heading",
+        "heading_path": "Inventory",
+        "level": 1
+      },
+      "raw_content": "Inventory\n========="
+    },
+    {
+      "chunk_type": "text",
+      "content": "Tracked stock.",
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Inventory"
+      },
+      "raw_content": "Tracked stock."
+    }
+  ],
+  "linearized": "Inventory\n=========\n\nTracked stock.",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "text",
+      "content": "Inventory\n=========",
+      "metadata": {
+        "element": "heading",
+        "heading_path": "Inventory",
+        "level": 1
+      },
+      "raw_content": "Inventory\n========="
+    },
+    {
+      "chunk_type": "text",
+      "content": "Tracked stock.",
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Inventory"
+      },
+      "raw_content": "Tracked stock."
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 2,
+      "metadata": {
+        "element": "heading",
+        "heading_path": "Inventory",
+        "level": 1
+      },
+      "raw_text": "Inventory\n=========",
+      "start_line": 1,
+      "type": "text"
+    },
+    {
+      "end_line": 4,
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Inventory"
+      },
+      "raw_text": "Tracked stock.",
+      "start_line": 4,
+      "type": "text"
+    }
+  ]
+}

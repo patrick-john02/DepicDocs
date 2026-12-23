@@ -1,0 +1,53 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Column_1, 2023, Column_3, 2024, Column_5]\nColumn_1: Item | 2023: Q1 | Column_3: Q2 | 2024: Q1 | Column_5: Q2\nColumn_1: Hats | 2023: 3 | Column_3: 4 | 2024: 5 | Column_5: 7",
+      "metadata": {
+        "col_count": 5,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Column_1",
+          "2023",
+          "Column_3",
+          "2024",
+          "Column_5"
+        ]
+      },
+      "raw_content": "| Column_1 | 2023 | Column_3 | 2024 | Column_5 |\n| --- | --- | --- | --- | --- |\n| Item | Q1 | Q2 | Q1 | Q2 |\n| Hats | 3 | 4 | 5 | 7 |"
+    }
+  ],
+  "linearized": "[Columns: Column_1, 2023, Column_3, 2024, Column_5]\nColumn_1: Item | 2023: Q1 | Column_3: Q2 | 2024: Q1 | Column_5: Q2\nColumn_1: Hats | 2023: 3 | Column_3: 4 | 2024: 5 | Column_5: 7",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Column_1, 2023, Column_3, 2024, Column_5]\nColumn_1: Item | 2023: Q1 | Column_3: Q2 | 2024: Q1 | Column_5: Q2\nColumn_1: Hats | 2023: 3 | Column_3: 4 | 2024: 5 | Column_5: 7",
+      "metadata": {
+        "col_count": 5,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Column_1",
+          "2023",
+          "Column_3",
+          "2024",
+          "Column_5"
+        ]
+      },
+      "raw_content": "| Column_1 | 2023 | Column_3 | 2024 | Column_5 |\n| --- | --- | --- | --- | --- |\n| Item | Q1 | Q2 | Q1 | Q2 |\n| Hats | 3 | 4 | 5 | 7 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 4,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "|  | 2023 |  | 2024 |  |\n| --- | --- | --- | --- | --- |\n| Item | Q1 | Q2 | Q1 | Q2 |\n| Hats | 3 | 4 | 5 | 7 |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

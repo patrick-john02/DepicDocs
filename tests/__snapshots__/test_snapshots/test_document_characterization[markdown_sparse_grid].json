@@ -1,0 +1,55 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Relative Yield, 4.7, 5.0, 5.7, 6.8, 7.5]\nRelative Yield: Corn | 4.7: 34 | 5.0: 73 | 5.7: 83 | 6.8: 100 | 7.5: 85\nRelative Yield: Wheat | 4.7: 68 | 5.0: 78 | 5.7: 89 | 6.8: 100 | 7.5: 99",
+      "metadata": {
+        "col_count": 6,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Relative Yield",
+          "4.7",
+          "5.0",
+          "5.7",
+          "6.8",
+          "7.5"
+        ]
+      },
+      "raw_content": "| Relative Yield | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |\n| --- | --- | --- | --- | --- | --- |\n| Corn | 34 | 73 | 83 | 100 | 85 |\n| Wheat | 68 | 78 | 89 | 100 | 99 |"
+    }
+  ],
+  "linearized": "[Columns: Relative Yield, 4.7, 5.0, 5.7, 6.8, 7.5]\nRelative Yield: Corn | 4.7: 34 | 5.0: 73 | 5.7: 83 | 6.8: 100 | 7.5: 85\nRelative Yield: Wheat | 4.7: 68 | 5.0: 78 | 5.7: 89 | 6.8: 100 | 7.5: 99",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Relative Yield, 4.7, 5.0, 5.7, 6.8, 7.5]\nRelative Yield: Corn | 4.7: 34 | 5.0: 73 | 5.7: 83 | 6.8: 100 | 7.5: 85\nRelative Yield: Wheat | 4.7: 68 | 5.0: 78 | 5.7: 89 | 6.8: 100 | 7.5: 99",
+      "metadata": {
+        "col_count": 6,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Relative Yield",
+          "4.7",
+          "5.0",
+          "5.7",
+          "6.8",
+          "7.5"
+        ]
+      },
+      "raw_content": "| Relative Yield | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |\n| --- | --- | --- | --- | --- | --- |\n| Corn | 34 | 73 | 83 | 100 | 85 |\n| Wheat | 68 | 78 | 89 | 100 | 99 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 5,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Soil pH | Crop | Col3 | Col4 | Col5 | Col6 | Col7 | Col8 | Col9 | Col10 | Col11 | Col12 | Col13 | Col14 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Relative Yield |  |  |  |  |  |  |  | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |  |\n|  |  |  |  |  |  |  |  | 34 | 73 | 83 | 100 | 85 | Corn |\n| 68 | 78 | 89 | 100 | 99 | Wheat |  |  |  |  |  |  |  |  |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

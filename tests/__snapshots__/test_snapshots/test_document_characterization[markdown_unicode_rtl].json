@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Product, Label]\nProduct: Tea | Label: شاي\nProduct: Rice | Label: 米",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Product",
+          "Label"
+        ]
+      },
+      "raw_content": "| Product | Label |\n| --- | --- |\n| Tea | شاي |\n| Rice | 米 |"
+    }
+  ],
+  "linearized": "[Columns: Product, Label]\nProduct: Tea | Label: شاي\nProduct: Rice | Label: 米",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Product, Label]\nProduct: Tea | Label: شاي\nProduct: Rice | Label: 米",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Product",
+          "Label"
+        ]
+      },
+      "raw_content": "| Product | Label |\n| --- | --- |\n| Tea | شاي |\n| Rice | 米 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 4,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Product | Label |\n| --- | --- |\n| Tea | شاي |\n| Rice | 米 |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

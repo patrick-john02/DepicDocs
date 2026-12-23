@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Description]\nItem: Panel | Description: Fixed | removable",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Description"
+        ]
+      },
+      "raw_content": "| Item | Description |\n| --- | --- |\n| Panel | Fixed \\| removable |"
+    }
+  ],
+  "linearized": "[Columns: Item, Description]\nItem: Panel | Description: Fixed | removable",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Description]\nItem: Panel | Description: Fixed | removable",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Description"
+        ]
+      },
+      "raw_content": "| Item | Description |\n| --- | --- |\n| Panel | Fixed \\| removable |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Description |\n| --- | --- |\n| Panel | Fixed \\| removable |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

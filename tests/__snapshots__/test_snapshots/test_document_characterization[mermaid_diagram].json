@@ -1,0 +1,40 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "diagram",
+      "content": "[Diagram (mermaid)]:\n```mermaid\ngraph TD\n    A --> B\n```",
+      "metadata": {
+        "element": "diagram",
+        "heading_path": "",
+        "language": "mermaid"
+      },
+      "raw_content": "```mermaid\ngraph TD\n    A --> B\n```"
+    }
+  ],
+  "linearized": "```mermaid\ngraph TD\n    A --> B\n```",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "diagram",
+      "content": "[Diagram (mermaid)]:\n```mermaid\ngraph TD\n    A --> B\n```",
+      "metadata": {
+        "element": "diagram",
+        "heading_path": "",
+        "language": "mermaid"
+      },
+      "raw_content": "```mermaid\ngraph TD\n    A --> B\n```"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 4,
+      "metadata": {
+        "element": "diagram",
+        "heading_path": "",
+        "language": "mermaid"
+      },
+      "raw_text": "```mermaid\ngraph TD\n    A --> B\n```",
+      "start_line": 1,
+      "type": "diagram"
+    }
+  ]
+}

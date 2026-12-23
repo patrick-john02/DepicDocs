@@ -1,0 +1,49 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Col2, Col3]\nItem: Hats | Col2: 3 | Col3: 4",
+      "metadata": {
+        "col_count": 3,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Col2",
+          "Col3"
+        ]
+      },
+      "raw_content": "| Item | Col2 | Col3 |\n| --- | --- | --- |\n| Hats | 3 | 4 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Col2, Col3]\nItem: Hats | Col2: 3 | Col3: 4",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Col2, Col3]\nItem: Hats | Col2: 3 | Col3: 4",
+      "metadata": {
+        "col_count": 3,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Col2",
+          "Col3"
+        ]
+      },
+      "raw_content": "| Item | Col2 | Col3 |\n| --- | --- | --- |\n| Hats | 3 | 4 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Col2 | Col3 |\n| --- | --- | --- |\n| Hats | 3 | 4 |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

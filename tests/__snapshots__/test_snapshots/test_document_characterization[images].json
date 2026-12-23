@@ -1,0 +1,77 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "image",
+      "content": "[Image: Vector] (Source: vector.svg)",
+      "metadata": {
+        "alt": "Vector",
+        "element": "markdown_image",
+        "heading_path": "",
+        "src": "vector.svg"
+      },
+      "raw_content": "![Vector](vector.svg)"
+    },
+    {
+      "chunk_type": "image",
+      "content": "[Image: Scan] (Source: scan.png)",
+      "metadata": {
+        "alt": "Scan",
+        "element": "html_image",
+        "heading_path": "",
+        "src": "scan.png"
+      },
+      "raw_content": "<img src=\"scan.png\" alt=\"Scan\">"
+    }
+  ],
+  "linearized": "![Vector](vector.svg)\n\n<img src=\"scan.png\" alt=\"Scan\">",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "image",
+      "content": "[Image: Vector] (Source: vector.svg)",
+      "metadata": {
+        "alt": "Vector",
+        "element": "markdown_image",
+        "heading_path": "",
+        "src": "vector.svg"
+      },
+      "raw_content": "![Vector](vector.svg)"
+    },
+    {
+      "chunk_type": "image",
+      "content": "[Image: Scan] (Source: scan.png)",
+      "metadata": {
+        "alt": "Scan",
+        "element": "html_image",
+        "heading_path": "",
+        "src": "scan.png"
+      },
+      "raw_content": "<img src=\"scan.png\" alt=\"Scan\">"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "alt": "Vector",
+        "element": "markdown_image",
+        "heading_path": "",
+        "src": "vector.svg"
+      },
+      "raw_text": "![Vector](vector.svg)",
+      "start_line": 1,
+      "type": "image"
+    },
+    {
+      "end_line": 3,
+      "metadata": {
+        "alt": "Scan",
+        "element": "html_image",
+        "heading_path": "",
+        "src": "scan.png"
+      },
+      "raw_text": "<img src=\"scan.png\" alt=\"Scan\">",
+      "start_line": 3,
+      "type": "image"
+    }
+  ]
+}

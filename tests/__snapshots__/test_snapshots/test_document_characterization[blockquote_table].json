@@ -1,0 +1,37 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "text",
+      "content": "> | Item | Units |\n> | --- | --- |\n> | Alpha | 1 |\n> | Beta | 2 |\n> | Gamma | 3 |\n> | Delta | 4 |",
+      "metadata": {
+        "element": "blockquote",
+        "heading_path": ""
+      },
+      "raw_content": "> | Item | Units |\n> | --- | --- |\n> | Alpha | 1 |\n> | Beta | 2 |\n> | Gamma | 3 |\n> | Delta | 4 |"
+    }
+  ],
+  "linearized": "> | Item | Units |\n> | --- | --- |\n> | Alpha | 1 |\n> | Beta | 2 |\n> | Gamma | 3 |\n> | Delta | 4 |",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "text",
+      "content": "> | Item | Units |\n> | --- | --- |\n> | Alpha | 1 |\n> | Beta | 2 |\n> | Gamma | 3 |\n> | Delta | 4 |",
+      "metadata": {
+        "element": "blockquote",
+        "heading_path": ""
+      },
+      "raw_content": "> | Item | Units |\n> | --- | --- |\n> | Alpha | 1 |\n> | Beta | 2 |\n> | Gamma | 3 |\n> | Delta | 4 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 6,
+      "metadata": {
+        "element": "blockquote",
+        "heading_path": ""
+      },
+      "raw_text": "> | Item | Units |\n> | --- | --- |\n> | Alpha | 1 |\n> | Beta | 2 |\n> | Gamma | 3 |\n> | Delta | 4 |",
+      "start_line": 1,
+      "type": "text"
+    }
+  ]
+}

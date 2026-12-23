@@ -1,0 +1,45 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: First\nItem: Second",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| First |\n| Second |"
+    }
+  ],
+  "linearized": "[Columns: Item]\nItem: First\nItem: Second",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: First\nItem: Second",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| First |\n| Second |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 6,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>\n\n<tr><td>Second</td></tr>\n</table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}
