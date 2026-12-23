@@ -97,3 +97,14 @@ def test_pipeline_empty_input():
     pipeline = DepicPipeline()
     assert pipeline.process("") == []
     assert pipeline.process("   \n\n  ") == []
+
+
+@pytest.mark.asyncio
+async def test_oversized_fence_is_one_text_chunk_in_both_modes():
+    text = "```python\n" + "a" * 750 + "\n\n" + "b" * 750 + "\n```"
+    pipeline = DepicPipeline(chunk_size=1000)
+    for chunks in (pipeline.process(text), await pipeline.aprocess(text)):
+        assert len(chunks) == 1
+        assert chunks[0].chunk_type == "text"
+        assert chunks[0].content == chunks[0].raw_content == text
+        assert chunks[0].metadata["oversized"] is True

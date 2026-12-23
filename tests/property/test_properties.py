@@ -1,7 +1,6 @@
 from collections import Counter
 from string import ascii_letters
 
-import pytest
 from hypothesis import example, given
 from hypothesis import strategies as st
 
@@ -91,7 +90,6 @@ def test_markdown_round_trip_is_idempotent(table):
     assert round_trip == original
 
 
-@pytest.mark.xfail(reason="C3: Fences can be split across chunks", raises=AssertionError)
 @given(st.sampled_from(["```", "~~~"]), WORD, WORD)
 def test_fence_integrity(fence, first, second):
     document = f"{fence}python\n{first}\n\n{second}\n{fence}"

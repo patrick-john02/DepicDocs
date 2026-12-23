@@ -4,7 +4,7 @@ import inspect
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING
 
-from depicdocs.models import ProcessedChunk
+from depicdocs.models import DocumentSegment, ProcessedChunk
 from depicdocs.segmenter.segmenter import DocumentSegmenter
 from depicdocs.tables.formatter import TableFormatter
 
@@ -71,6 +71,17 @@ class DepicPipeline:
 
         return chunks
 
+    def _text_chunks(self, segment: DocumentSegment) -> list[ProcessedChunk]:
+        metadata = {"heading_path": "", **segment.metadata}
+        if metadata.get("element") == "code_block":
+            if len(segment.raw_text) > self.chunk_size:
+                metadata["oversized"] = True
+            splits = [segment.raw_text]
+        else:
+            splits = self._split_text_block(segment.raw_text)
+
+        return [ProcessedChunk("text", split, split, dict(metadata)) for split in splits]
+
     def process(self, text: str) -> list[ProcessedChunk]:
         if not text or not text.strip():
             return []
@@ -126,17 +137,7 @@ class DepicPipeline:
                 )
 
             else:
-                text_splits = self._split_text_block(seg.raw_text)
-                for split in text_splits:
-                    meta = {**heading_meta, **seg.metadata}
-                    results.append(
-                        ProcessedChunk(
-                            chunk_type="text",
-                            content=split,
-                            raw_content=split,
-                            metadata=meta,
-                        )
-                    )
+                results.extend(self._text_chunks(seg))
 
         return [chunk for chunk in results if chunk.content.strip()]
 
@@ -197,17 +198,7 @@ class DepicPipeline:
                 )
 
             else:
-                text_splits = self._split_text_block(seg.raw_text)
-                for split in text_splits:
-                    meta = {**heading_meta, **seg.metadata}
-                    results.append(
-                        ProcessedChunk(
-                            chunk_type="text",
-                            content=split,
-                            raw_content=split,
-                            metadata=meta,
-                        )
-                    )
+                results.extend(self._text_chunks(seg))
 
         return [chunk for chunk in results if chunk.content.strip()]
 
