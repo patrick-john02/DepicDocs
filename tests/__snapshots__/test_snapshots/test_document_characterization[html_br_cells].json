@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Unit Price]\nItem: Line Two | Unit Price: 10\nItem: Other | Unit Price: 20",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item",
+          "Unit Price"
+        ]
+      },
+      "raw_content": "| Item | Unit Price |\n| --- | --- |\n| Line Two | 10 |\n| Other | 20 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Unit Price]\nItem: Line Two | Unit Price: 10\nItem: Other | Unit Price: 20",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Unit Price]\nItem: Line Two | Unit Price: 10\nItem: Other | Unit Price: 20",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item",
+          "Unit Price"
+        ]
+      },
+      "raw_content": "| Item | Unit Price |\n| --- | --- |\n| Line Two | 10 |\n| Other | 20 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><tr><th>Item</th><th>Unit<br>Price</th></tr>\n<tr><td>Line<br>Two</td><td>10</td></tr>\n<tr><td>Other</td><td>20</td></tr></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}
