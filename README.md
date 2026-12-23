@@ -5,7 +5,7 @@
 > Transforms complex 2D tables, HTML grids, and document obstacles into high-density, embeddable chunks for Retrieval-Augmented Generation (RAG) pipelines.
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-37%20passed-success.svg)]()
+[![CI](https://github.com/patrick-john02/DepicDocs/actions/workflows/ci.yml/badge.svg)](https://github.com/patrick-john02/DepicDocs/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
@@ -19,6 +19,12 @@ For local development or direct git install:
 uv add "depicdocs @ git+https://github.com/patrick-john02/DepicDocs.git"
 ```
 
+Use `import depicdocs` in Python. The legacy `import depicdoc` emits a deprecation warning
+and is supported through the 0.2 series.
+
+Optional adapters are available through the `langchain` and `llamaindex` installation extras.
+The `integrations` extra installs both.
+
 ---
 
 ## 💡 Why DepicDocs?
@@ -29,7 +35,7 @@ Standard text chunkers treat all documents as continuous linear strings. When ap
 * ❌ **Embedding models fail on 2D grids:** Embeddings cannot correlate cell values to headers 10 lines above.
 * ❌ **Expensive & Slow LLM Table Summarization:** Relying on LLMs to summarize every table adds latency, cost, and hallucinations.
 
-**DepicDocs solves this 100% deterministically with 0 LLM calls, 0ms inference delay, and zero token costs.**
+DepicDocs segments documents and linearizes tables deterministically. These operations make no LLM calls.
 
 ```
 [ Raw Markdown / HTML with 2D Tables ]
@@ -52,7 +58,7 @@ For Vector Embeddings   For Answering LLM
 Convert all 2D tables inside a Markdown document into embeddable key-value strings in-place:
 
 ```python
-from depicdoc import linearize_document
+from depicdocs import linearize_document
 
 # Input: Markdown with 2D tables (from AnyDoc, Firecrawl, or PyMuPDF)
 linearized_markdown = linearize_document(raw_markdown)
@@ -81,7 +87,7 @@ Year: 2024 | Region: EMEA | Revenue: $320M
 Segment the document and generate dual-payload RAG chunks:
 
 ```python
-from depicdoc import DepicPipeline
+from depicdocs import DepicPipeline
 
 pipeline = DepicPipeline(
     chunk_size=1000,
@@ -104,7 +110,7 @@ for chunk in chunks:
 
 #### 🦜️🔗 LangChain
 ```python
-from depicdoc import DepicPipeline
+from depicdocs import DepicPipeline
 
 pipeline = DepicPipeline()
 documents = pipeline.process_to_langchain(markdown_text)
@@ -115,7 +121,7 @@ await vector_store.aadd_documents(documents)
 
 #### 🦙 LlamaIndex
 ```python
-from depicdoc import DepicPipeline
+from depicdocs import DepicPipeline
 
 pipeline = DepicPipeline()
 nodes = pipeline.process_to_llama_index(markdown_text)
@@ -132,39 +138,35 @@ DepicDocs includes a built-in CLI to inspect and process documents directly from
 
 ```bash
 # 1. Linearize all tables in a file:
-python main.py linearize input.md -o output.md
+depicdocs linearize input.md -o output.md
 
 # 2. Process document into structured RAG JSON chunks:
-python main.py process input.md -o chunks.json
+depicdocs process input.md -o chunks.json
 
 # 3. Inspect detected segments and heading breadcrumbs:
-python main.py segment input.md
+depicdocs segment input.md
 ```
 
 ---
 
 ## 🛠️ Features
 
-* **Universal Table Parser:** Seamlessly parses both GitHub Flavored Markdown grids and raw HTML `<table>` elements.
-* **Smart Multi-Header Healing:** Automatically merges multi-tier / hierarchical headers
+* **Table Parsing:** Supports GitHub Flavored Markdown and HTML `<table>` elements. Merged-cell support is planned.
+* **Header Healing:** Uses heuristics to combine some parser-generated header rows.
 * **Ghost Column Pruning:** Removes empty filler columns (`Column_3`, `Column_4`) produced by PDF extractors.
 * **Sparse Shifted Grid Alignment:** Aligns shifted and fragmented rows into clean tabular structures.
-* **AST Token Boundary Protection:** Guarantees tables and flowcharts are never sliced across arbitrary character counts.
+* **Structure Preservation:** Keeps tables, diagrams, and code blocks intact at character chunk boundaries. Tables can optionally be split by row with headers repeated in each chunk.
 * **Heading Hierarchy Breadcrumbs:** Tracks document tree (`# Section > ## Subsection`) and attaches context to every chunk.
 
 ---
 
 ## 🗺️ Roadmap & Upcoming Features
 
-* [ ] **Multimodal Vision-Language Model (VLM) Bridge:**
-  * Asynchronous auto-routing for images (`![alt](url)`) and complex visual diagrams (`mermaid`, `plantuml`, architectural charts) to Vision LLMs (`Qwen2-VL`, `GPT-4o-mini`, `Gemini Flash`).
-  * Automatic local caption caching to minimize redundant API costs.
+* [ ] **Table Fidelity:** Preserve merged cells and multi-level headers, record repair decisions, and benchmark table normalization and retrieval quality.
 * [ ] **LaTeX & Mathematical Formula Normalizer:**
   * Natural language linearization for complex math formulas (`$$...$$` and MathML) to improve semantic vector matching on STEM papers.
 * [ ] **Graph-Ready Hierarchical Linking:**
   * Auto-generation of parent-child section IDs and sibling chunk pointers for GraphRAG and hierarchical tree-traversal retrievers.
-* [ ] **Streaming Ingestion API:**
-  * Incremental table linearization and chunking for live Markdown streams from LLM agents and web crawlers in real-time.
 * [ ] **Multi-Currency & International Table Formats:**
   * Enhanced heuristics for European number formatting (`1.200,50 €` vs `$1,200.50`) and right-to-left (RTL) tables.
 
@@ -175,7 +177,7 @@ python main.py segment input.md
 Run the full unit and real PDF integration test suite:
 
 ```bash
-uv run pytest
+uv run --locked --all-extras --group pdf pytest
 ```
 
 ---

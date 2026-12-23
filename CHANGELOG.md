@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Use `depicdocs` as the primary import and CLI name.
+- Offer separate `langchain` and `llamaindex` extras. The `integrations` extra includes both.
+- Return no chunks for empty table input. Nonempty table fallbacks include `parse_status="failed"`.
+
 ### Fixed
 
 - Skip Markdown tokens without a source line map to avoid duplicating document content (C15).
@@ -10,3 +16,7 @@
 - Warn once when synchronous processing skips an asynchronous visual caption handler (C11).
 - Exclude raw table payload and processing metadata from LlamaIndex embeddings by default (C10).
 - Preserve separate HTML tables and surrounding text, including tables with blank lines (C5).
+
+### Deprecated
+
+- The `depicdoc` import name emits a deprecation warning and is scheduled for removal in 0.3.
