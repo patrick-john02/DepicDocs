@@ -1,0 +1,134 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "text",
+      "content": "# Measurements",
+      "metadata": {
+        "element": "heading",
+        "heading_path": "Measurements",
+        "level": 1
+      },
+      "raw_content": "# Measurements"
+    },
+    {
+      "chunk_type": "text",
+      "content": "Intro line\fpage two text",
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Measurements"
+      },
+      "raw_content": "Intro line\fpage two text"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: A, B]\nA: 1 | B: 2\nA: 3 | B: 4\nA: 5 | B: 6",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "Measurements",
+        "row_count": 3,
+        "table_columns": [
+          "A",
+          "B"
+        ]
+      },
+      "raw_content": "| A | B |\n| --- | --- |\n| 1 | 2 |\n| 3 | 4 |\n| 5 | 6 |"
+    },
+    {
+      "chunk_type": "text",
+      "content": "After.",
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Measurements"
+      },
+      "raw_content": "After."
+    }
+  ],
+  "linearized": "# Measurements\n\nIntro line\fpage two text\n\n[Columns: A, B]\nA: 1 | B: 2\nA: 3 | B: 4\nA: 5 | B: 6\n\nAfter.",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "text",
+      "content": "# Measurements",
+      "metadata": {
+        "element": "heading",
+        "heading_path": "Measurements",
+        "level": 1
+      },
+      "raw_content": "# Measurements"
+    },
+    {
+      "chunk_type": "text",
+      "content": "Intro line\fpage two text",
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Measurements"
+      },
+      "raw_content": "Intro line\fpage two text"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: A, B]\nA: 1 | B: 2\nA: 3 | B: 4\nA: 5 | B: 6",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "Measurements",
+        "row_count": 3,
+        "table_columns": [
+          "A",
+          "B"
+        ]
+      },
+      "raw_content": "| A | B |\n| --- | --- |\n| 1 | 2 |\n| 3 | 4 |\n| 5 | 6 |"
+    },
+    {
+      "chunk_type": "text",
+      "content": "After.",
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Measurements"
+      },
+      "raw_content": "After."
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "heading",
+        "heading_path": "Measurements",
+        "level": 1
+      },
+      "raw_text": "# Measurements",
+      "start_line": 1,
+      "type": "text"
+    },
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Measurements"
+      },
+      "raw_text": "Intro line\fpage two text",
+      "start_line": 3,
+      "type": "text"
+    },
+    {
+      "end_line": 9,
+      "metadata": {
+        "element": "table",
+        "heading_path": "Measurements"
+      },
+      "raw_text": "| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n| 5 | 6 |",
+      "start_line": 5,
+      "type": "table"
+    },
+    {
+      "end_line": 11,
+      "metadata": {
+        "element": "paragraph",
+        "heading_path": "Measurements"
+      },
+      "raw_text": "After.",
+      "start_line": 11,
+      "type": "text"
+    }
+  ]
+}

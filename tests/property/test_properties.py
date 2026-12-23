@@ -1,3 +1,4 @@
+import re
 from collections import Counter
 from string import ascii_letters
 
@@ -103,3 +104,47 @@ def test_segmentation_preserves_nonblank_source_lines(document):
     preserved = Counter(line for seg in segments for line in seg.raw_text.splitlines())
     source = Counter(line for line in document.splitlines() if line.strip())
     assert source <= preserved
+
+
+_SEPARATORS = tuple("\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029")
+_LINE_BREAK = re.compile(r"\r\n?|\n")
+
+
+@st.composite
+def separator_documents(draw):
+    headers, rows = draw(clean_tables())
+    table = draw(st.sampled_from([markdown_table(headers, rows), html_table(headers, rows)]))
+    separator = draw(st.sampled_from(_SEPARATORS))
+    newline = draw(st.sampled_from(("\n", "\r\n")))
+    title, first, second = draw(st.tuples(WORD, WORD, WORD))
+    lines = [
+        f"# {title}",
+        "",
+        f"Intro {first}{separator}more {second}",
+        "",
+        *table.split("\n"),
+        "",
+        f"After {second}.",
+    ]
+    return newline.join(lines), headers, rows
+
+
+@given(separator_documents())
+def test_p12_segmentation_loses_no_lines(case):
+    document, _, _ = case
+    segments = segment_document(document, merge_consecutive_text=False)
+    preserved = Counter(line for seg in segments for line in _LINE_BREAK.split(seg.raw_text))
+    source = Counter(line for line in _LINE_BREAK.split(document) if line.strip())
+    assert source <= preserved
+
+
+@given(separator_documents())
+def test_p12_table_values_survive_separator(case):
+    document, headers, rows = case
+    content = "\n".join(
+        chunk.content for chunk in DepicPipeline().process(document) if chunk.chunk_type == "table"
+    )
+    for row in rows:
+        for header, value in zip(headers, row, strict=True):
+            if value:
+                assert f"{header}: {value}" in content

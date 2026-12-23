@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0.dev2]
+
 ### Changed
 
 - Use `depicdocs` as the primary import and CLI name.
@@ -9,6 +11,9 @@
 - Return no chunks for empty table input. Nonempty table fallbacks include `parse_status="failed"`.
 
 ### Fixed
+
+- Preserve content after form feeds and other separators that Markdown does not treat as line breaks (C16).
+- Separate HTML cell text at line breaks and block elements (C17).
 
 - Skip Markdown tokens without a source line map to avoid duplicating document content (C15).
 - Omit empty chunks and mark preserved table fallbacks with `parse_status="failed"` (C12).
