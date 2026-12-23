@@ -45,7 +45,7 @@ class TableFormatter:
         if not stripped:
             return []
 
-        table_data = self.parse_any_table(stripped)
+        table_data = self.parse_any_table(table_str)
         if not table_data or not table_data.rows:
             return [
                 ProcessedChunk(
