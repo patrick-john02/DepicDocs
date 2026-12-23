@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version
 
+from depicdocs.frontends.html import table_from_html
+from depicdocs.frontends.markdown import table_from_markdown
 from depicdocs.integrations import (
     chunk_to_langchain_document,
     chunk_to_llama_node,
@@ -31,6 +33,7 @@ from depicdocs.tables import (
     parse_html_table,
     parse_markdown_table,
 )
+from depicdocs.tables.serialize import get_serializer, register_serializer
 from depicdocs.transforms import (
     linearize_document,
 )
@@ -58,6 +61,10 @@ __all__ = [
     "linearize_table",
     "parse_html_table",
     "parse_markdown_table",
+    "get_serializer",
+    "register_serializer",
+    "table_from_html",
+    "table_from_markdown",
     "segment_document",
     "to_langchain_documents",
     "to_llama_index_nodes",

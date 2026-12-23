@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Added
+
+- Provisional table IR, HTML and Markdown frontends, and a named serializer registry.
+- Alternate search and display serializers for `TableFormatter`.
+
+### Changed
+
+- Share the legacy table normalizer between the Markdown and HTML facades (C13).
+- `parse_html_table(...).raw_str` contains the exact stripped input HTML.
+
+### Fixed
+
+- Expand HTML spans and retain multi-row headers from `thead`. Emit nested tables as
+  separate chunks with nesting depth and a parent reference (C4).
+- Preserve rows from every HTML body group and the footer in document order (C18).
+- Fall back to the source payload if the expanded table exceeds the grid size limit.
+
 ## [0.2.0.dev2]
 
 ### Changed
