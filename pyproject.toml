@@ -89,6 +89,12 @@ packages = ["depicdocs"]
 module = ["llama_index.*", "pymupdf4llm"]
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*"]
+# The current NumPy stubs use Python 3.12 syntax on every supported interpreter.
+follow_imports = "skip"
+follow_imports_for_stubs = true
+
 [tool.coverage.run]
 source = ["depicdocs"]
 branch = true

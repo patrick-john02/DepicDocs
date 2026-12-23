@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import sys
+
 import pytest
-from langchain_core.documents import Document
 
 from depicdocs.integrations.langchain import (
     chunk_to_langchain_document,
@@ -16,6 +17,7 @@ from depicdocs.pipeline import DepicPipeline
 
 
 def test_chunk_to_langchain_document():
+    Document = pytest.importorskip("langchain_core.documents").Document
     chunk = ProcessedChunk(
         chunk_type="table",
         content="Col: Val",
@@ -40,6 +42,7 @@ def test_chunk_to_langchain_document():
 
 
 def test_pipeline_process_to_langchain():
+    Document = pytest.importorskip("langchain_core.documents").Document
     markdown = """# Title
 Some text.
 
@@ -58,7 +61,8 @@ Some text.
     assert docs[2].metadata["raw_content"].startswith("| A | B |")
 
 
-def test_llama_index_lazy_import_behavior():
+def test_llama_index_lazy_import_behavior(monkeypatch):
+    monkeypatch.setitem(sys.modules, "llama_index.core.schema", None)
     chunk = ProcessedChunk(
         chunk_type="text",
         content="Text content",
@@ -79,3 +83,14 @@ def test_llama_index_lazy_import_behavior():
         to_llama_index_nodes([chunk])
 
     assert "llama-index-core is required" in str(exc_info_list.value)
+
+
+def test_llama_index_adapter():
+    schema = pytest.importorskip("llama_index.core.schema")
+    chunk = ProcessedChunk("text", "Search text", "Original text")
+
+    node = chunk_to_llama_node(chunk)
+    assert isinstance(node, schema.TextNode)
+    assert node.text == "Search text"
+    assert node.metadata["raw_content"] == "Original text"
+    assert to_llama_index_nodes([chunk])[0].text == node.text

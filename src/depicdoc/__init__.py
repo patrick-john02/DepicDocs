@@ -1,8 +1,8 @@
 """Compatibility alias for the legacy import name."""
 
-from importlib import import_module
 import sys
 import warnings
+from importlib import import_module
 
 warnings.warn(
     "'depicdoc' is deprecated; import 'depicdocs' instead. The alias will be removed in 0.3.",

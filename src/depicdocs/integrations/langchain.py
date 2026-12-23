@@ -14,7 +14,7 @@ def chunk_to_langchain_document(chunk: ProcessedChunk) -> Document:
     except ImportError as err:
         raise ImportError(
             "langchain-core is required for LangChain integration. "
-            "Install it via `pip install depicdocs[langchain]` or `pip install depicdocs[integrations]`."
+            "Install it via `pip install depicdocs[langchain]`."
         ) from err
 
     metadata: dict[str, Any] = dict(chunk.metadata)

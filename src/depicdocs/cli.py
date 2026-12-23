@@ -3,7 +3,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from io import TextIOWrapper
 from pathlib import Path
+from typing import cast
 
 from depicdocs.pipeline import DepicPipeline
 from depicdocs.segmenter.segmenter import segment_document
@@ -11,8 +13,8 @@ from depicdocs.transforms import linearize_document
 
 if sys.platform == "win32":
     try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        cast(TextIOWrapper, sys.stdout).reconfigure(encoding="utf-8", errors="replace")
+        cast(TextIOWrapper, sys.stderr).reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 

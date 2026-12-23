@@ -1,53 +1,62 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
-from pathlib import Path
+from importlib.metadata import version
 
 import pytest
 
 from depicdocs import DepicPipeline, linearize_document, segment_document
 
-try:
-    import pymupdf4llm
-
-    HAS_PYMUPDF = True
-except ImportError:
-    HAS_PYMUPDF = False
+TABLES = (
+    ("Inventory", ("Item", "Units"), (("Canvas", "34"), ("Linen", "17"))),
+    ("Dispatch", ("Region", "Boxes"), (("North", "12"), ("South", "28"))),
+)
 
 
-@pytest.mark.skipif(not HAS_PYMUPDF, reason="pymupdf4llm is required for real PDF integration test")
+def extract_authored_pdf() -> str:
+    """Generate and extract a small, self-authored PDF in memory."""
+    pymupdf = pytest.importorskip("pymupdf")
+    pymupdf4llm = pytest.importorskip("pymupdf4llm")
+    with pymupdf.open() as pdf:
+        for title, headers, rows in TABLES:
+            page = pdf.new_page()
+            page.insert_text((72, 70), title, fontsize=18)
+            page.insert_text((72, 99), "Quarterly warehouse report", fontsize=11)
+            for row_number, row in enumerate((headers, *rows)):
+                top = 130 + 25 * row_number
+                for col_number, value in enumerate(row):
+                    left = 72 + 125 * col_number
+                    page.draw_rect(pymupdf.Rect(left, top, left + 125, top + 25))
+                    page.insert_text((left + 8, top + 16), value, fontsize=11)
+        with pymupdf.open(stream=pdf.tobytes(), filetype="pdf") as source:
+            return pymupdf4llm.to_markdown(source, use_ocr=False)
+
+
 def test_real_pdf_pipeline_integration():
-    pdf_path = Path(__file__).parents[1] / "samples" / "pH-Soil-Health-Guide_0.pdf"
-    if not pdf_path.exists():
-        pdf_path = Path(__file__).parents[1] / "pH-Soil-Health-Guide_0.pdf"
+    pytest.importorskip("langchain_core.documents")
+    markdown = extract_authored_pdf()
+    segments = segment_document(markdown)
+    assert sum(seg.type == "table" for seg in segments) == len(TABLES)
 
-    assert pdf_path.exists(), f"Sample PDF not found at {pdf_path}"
+    linearized = linearize_document(markdown)
+    pipeline = DepicPipeline()
+    chunks = pipeline.process(markdown)
+    table_chunks = [chunk for chunk in chunks if chunk.chunk_type == "table"]
+    docs = pipeline.process_to_langchain(markdown)
 
-    # Extract Markdown from actual PDF file
-    markdown_text = pymupdf4llm.to_markdown(str(pdf_path))
-    assert len(markdown_text) > 500
+    assert len(table_chunks) == len(TABLES)
+    assert len(docs) == len(chunks)
+    for chunk, (_, headers, rows) in zip(table_chunks, TABLES, strict=True):
+        assert chunk.metadata["table_columns"] == list(headers)
+        for row in rows:
+            for header, value in zip(headers, row, strict=True):
+                evidence = f"{header}: {value}"
+                assert evidence in linearized
+                assert evidence in chunk.content
+                assert any(evidence in doc.page_content for doc in docs)
+            assert "| " + " | ".join(row) + " |" in chunk.raw_content
 
-    # 1. Segment real document
-    segments = segment_document(markdown_text)
-    table_segments = [s for s in segments if s.type in ("table", "html_table")]
-    assert len(table_segments) >= 2
 
-    # 2. Linearize real document in-place
-    linearized = linearize_document(markdown_text)
-    assert "[Columns:" in linearized
-    assert "Corn" in linearized
-    assert "Alfalfa" in linearized
-    assert "34" in linearized
-
-    # 3. Process into complete RAG chunks
-    pipeline = DepicPipeline(chunk_size=1000, chunk_overlap=200)
-    chunks = pipeline.process(markdown_text)
-    assert len(chunks) >= 5
-
-    table_chunks = [c for c in chunks if c.chunk_type == "table"]
-    assert len(table_chunks) >= 2
-    assert "Crop" in table_chunks[0].content or "Relative Yield" in table_chunks[0].content
-
-    # 4. Convert directly to LangChain documents
-    langchain_docs = pipeline.process_to_langchain(markdown_text)
-    assert len(langchain_docs) == len(chunks)
-    assert any("4.7:" in doc.page_content for doc in langchain_docs)
+if __name__ == "__main__":
+    print(f"<!-- Self-authored PDF extracted with PyMuPDF4LLM {version('pymupdf4llm')}. -->")
+    print()
+    print(extract_authored_pdf().strip())
