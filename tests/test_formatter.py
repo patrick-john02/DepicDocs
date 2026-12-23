@@ -81,3 +81,34 @@ def test_empty_and_malformed_table_fallback():
     assert chunks[0].content == "not really a table"
     assert chunks[0].raw_content == "not really a table"
     assert chunks[0].metadata == {"element": "raw", "parse_status": "failed"}
+
+
+def test_nested_formatter_chunks_are_emitted_depth_first():
+    source = (
+        "<table><tr><th>Outer</th></tr><tr><td>"
+        "<table><tr><th>Middle</th></tr><tr><td>"
+        "<table><tr><th>Inner</th></tr><tr><td>Value</td></tr></table>"
+        "</td></tr></table></td></tr></table>"
+    )
+    chunks = TableFormatter().format_chunk(source)
+    assert len(chunks) == 3
+    assert "Outer: [nested table 1]" in chunks[0].content
+    assert "Middle: [nested table 1]" in chunks[1].content
+    assert "Inner: Value" in chunks[2].content
+    assert [chunk.metadata.get("table_nesting_depth", 0) for chunk in chunks] == [0, 1, 2]
+
+
+def test_oversized_formatter_returns_one_preserved_chunk():
+    source = '<table><tr><th colspan="1000">A</th></tr>' + "<tr><td>B</td></tr>" * 200 + "</table>"
+    chunks = TableFormatter().format_chunk(source)
+    assert len(chunks) == 1
+    assert chunks[0].content == chunks[0].raw_content == source
+    assert chunks[0].metadata["parse_status"] == "too_large"
+
+
+def test_formatter_accepts_alternate_serializers_and_row_slices():
+    formatter = TableFormatter(table_format="triplet", display_format="html", max_rows_per_chunk=1)
+    chunks = formatter.format_chunk("| Item | Qty |\n|---|---|\n| A | 1 |\n| B | 2 |")
+    assert [chunk.content for chunk in chunks] == ["A, Qty = 1", "B, Qty = 2"]
+    assert all(chunk.raw_content.startswith("<table><thead>") for chunk in chunks)
+    assert "<td>B</td>" in chunks[1].raw_content

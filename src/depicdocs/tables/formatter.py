@@ -1,21 +1,35 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import Any
 
+from depicdocs.frontends.html import table_from_html
+from depicdocs.ir import Table, TableTooLarge
 from depicdocs.models import ProcessedChunk, TableData
-from depicdocs.tables.html_parser import parse_html_table
-from depicdocs.tables.linearizer import linearize_table
+from depicdocs.tables.html_parser import _iter_html_table_data, parse_html_table
 from depicdocs.tables.markdown_parser import parse_markdown_table
+from depicdocs.tables.serialize import _KV_ROW, _MARKDOWN, _markdown_from_data, get_serializer
 
 
 class TableFormatter:
+    """Format normalized tables using provisional named search and display serializers.
+
+    The HTML display format renders the normalized flat table in M1a.
+    Use the HTML serializer directly on the source IR to render original spans.
+    """
+
     def __init__(
         self,
         include_header_summary: bool = True,
         max_rows_per_chunk: int | None = None,
+        *,
+        table_format: str = "kv_row",
+        display_format: str = "markdown",
     ) -> None:
         self.include_header_summary = include_header_summary
         self.max_rows_per_chunk = max_rows_per_chunk
+        self._search_serializer = get_serializer(table_format)
+        self._display_serializer = get_serializer(display_format)
 
     def parse_any_table(self, table_str: str) -> TableData | None:
         stripped = table_str.strip()
@@ -26,15 +40,20 @@ class TableFormatter:
         return parse_markdown_table(stripped)
 
     def to_markdown(self, table: TableData) -> str:
-        if not table.headers and not table.rows:
-            return ""
-        headers = table.headers
-        header_line = "| " + " | ".join(headers) + " |"
-        sep_line = "| " + " | ".join(["---"] * len(headers)) + " |"
-        row_lines = [
-            "| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in table.rows
-        ]
-        return "\n".join([header_line, sep_line] + row_lines)
+        return _markdown_from_data(table)
+
+    def _tables(self, table_str: str) -> Iterable[tuple[TableData, int]]:
+        if (
+            type(self).parse_any_table is TableFormatter.parse_any_table
+            and "<table" in table_str.lower()
+        ):
+            html = table_from_html(table_str)
+            if html is not None:
+                yield from _iter_html_table_data(html)
+        else:
+            result = self.parse_any_table(table_str)
+            if result is not None and result.rows:
+                yield result, 0
 
     def format_chunk(
         self,
@@ -45,69 +64,73 @@ class TableFormatter:
         if not stripped:
             return []
 
-        table_data = self.parse_any_table(table_str)
-        if not table_data or not table_data.rows:
-            return [
-                ProcessedChunk(
-                    chunk_type="table",
-                    content=stripped,
-                    raw_content=stripped,
-                    metadata={**(metadata or {}), "parse_status": "failed"},
-                )
+        status = "failed"
+        try:
+            chunks = [
+                chunk
+                for data, depth in self._tables(table_str)
+                for chunk in self._format_table(data, depth, metadata)
             ]
-
-        base_meta = dict(metadata or {})
-        base_meta.update(
-            {
-                "table_columns": table_data.headers,
-                "col_count": table_data.col_count,
-                "row_count": table_data.row_count,
-            }
-        )
-
-        if not self.max_rows_per_chunk or table_data.row_count <= self.max_rows_per_chunk:
-            linearized = linearize_table(
-                table_data,
-                include_header_summary=self.include_header_summary,
+            if chunks:
+                return chunks
+        except TableTooLarge:
+            status = "too_large"
+        return [
+            ProcessedChunk(
+                chunk_type="table",
+                content=stripped,
+                raw_content=stripped,
+                metadata={**(metadata or {}), "parse_status": status},
             )
-            raw_md = self.to_markdown(table_data)
-            return [
-                ProcessedChunk(
-                    chunk_type="table",
-                    content=linearized,
-                    raw_content=raw_md,
-                    metadata=base_meta,
-                )
-            ]
+        ]
 
+    def _format_table(
+        self, data: TableData, depth: int, metadata: dict[str, Any] | None
+    ) -> list[ProcessedChunk]:
+        table = Table.from_table_data(data)
+        base_meta = {
+            **(metadata or {}),
+            "table_columns": data.headers,
+            "col_count": data.col_count,
+            "row_count": data.row_count,
+        }
+        if depth:
+            base_meta["table_nesting_depth"] = depth
+        limit = self.max_rows_per_chunk
+        if not limit or data.row_count <= limit:
+            return [self._render_chunk(table, data, None, base_meta)]
         chunks: list[ProcessedChunk] = []
-        rows = table_data.rows
-        for start_idx in range(0, len(rows), self.max_rows_per_chunk):
-            sub_rows = rows[start_idx : start_idx + self.max_rows_per_chunk]
-            sub_table = TableData(
-                headers=table_data.headers,
-                rows=sub_rows,
-                raw_str="",
-            )
-            sub_linearized = linearize_table(
-                sub_table,
+        for start in range(0, data.row_count, limit):
+            rows = slice(start, start + limit)
+            chunk_meta = {
+                **base_meta,
+                "sub_chunk_index": len(chunks),
+                "row_count": len(range(data.row_count)[rows]),
+            }
+            chunks.append(self._render_chunk(table, data, rows, chunk_meta))
+        return chunks
+
+    def _render_chunk(
+        self, table: Table, data: TableData, rows: slice | None, metadata: dict[str, Any]
+    ) -> ProcessedChunk:
+        if self._search_serializer is _KV_ROW:
+            content = _KV_ROW.serialize(
+                table,
+                rows=rows,
+                _legacy_data=data,
                 include_header_summary=self.include_header_summary,
             )
-            sub_md = self.to_markdown(sub_table)
-            sub_meta = dict(base_meta)
-            sub_meta["sub_chunk_index"] = len(chunks)
-            sub_meta["row_count"] = len(sub_rows)
-
-            chunks.append(
-                ProcessedChunk(
-                    chunk_type="table",
-                    content=sub_linearized,
-                    raw_content=sub_md,
-                    metadata=sub_meta,
-                )
+        else:
+            content = self._search_serializer.serialize(table, rows=rows)
+        if self._display_serializer is _MARKDOWN:
+            raw = self.to_markdown(
+                data if rows is None else TableData(data.headers, data.rows[rows], "")
             )
-
-        return chunks
+        else:
+            raw = self._display_serializer.serialize(table, rows=rows)
+        return ProcessedChunk(
+            chunk_type="table", content=content, raw_content=raw, metadata=metadata
+        )
 
 
 def format_table_chunks(
