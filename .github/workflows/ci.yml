@@ -46,3 +46,18 @@ jobs:
         with:
           name: coverage-${{ matrix.os }}-${{ matrix.python }}
           path: coverage.xml
+
+  ci-ok:
+    needs: [lint, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require lint and all test jobs to succeed
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+        run: |
+          if [[ "$LINT_RESULT" != success || "$TEST_RESULT" != success ]]; then
+            echo "lint=$LINT_RESULT test=$TEST_RESULT"
+            exit 1
+          fi
