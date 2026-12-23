@@ -73,6 +73,9 @@ target-version = "py311"
 select = ["E", "F", "I", "W", "UP"]
 ignore=[]
 
+[tool.ruff.format]
+exclude = ["tests/fixtures/**"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
