@@ -12,6 +12,10 @@ from urllib.request import Request, urlopen
 from depicdocs import DepicPipeline
 from depicdocs.tables import parse_html_table
 
+# M1a temporarily shared the hotfix version. Keep the dev2 target explicit
+# so the local preflight can distinguish the intended historical commit.
+_DEV2_COMMIT = "aaa3a40c8a5dc204c72cac6fcd56323184772e51"
+
 REQUIRED_CHECKS = {
     "lint",
     "test (ubuntu-latest, 3.11)",
@@ -76,6 +80,8 @@ def main() -> None:
         raise RuntimeError(f"Tag {tag} does not match pyproject.toml version {version}.")
 
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if tag == "v0.2.0.dev2" and sha != _DEV2_COMMIT:
+        raise RuntimeError(f"Tag {tag} must point to hotfix commit {_DEV2_COMMIT}, found {sha}.")
     if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "origin/main"]).returncode:
         raise RuntimeError(f"Tagged commit {sha} is not on origin/main.")
 
