@@ -2,9 +2,31 @@ from __future__ import annotations
 
 import re
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup
+from bs4.element import CData, NavigableString, Tag
 
 from depicdocs.models import TableData
+
+# Table-structure tags stay transparent to preserve existing nested-table output.
+_BREAK_TAGS = frozenset(
+    {
+        "br",
+        "p",
+        "div",
+        "li",
+        "ul",
+        "ol",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "hr",
+        "blockquote",
+        "pre",
+    }
+)
 
 
 class HTMLTableParser:
@@ -29,7 +51,8 @@ class HTMLTableParser:
             header_row = thead.find("tr")
             if header_row and isinstance(header_row, Tag):
                 headers = [
-                    self._clean_text(th.get_text()) for th in header_row.find_all(["th", "td"])
+                    self._clean_text(self._cell_text(th))
+                    for th in header_row.find_all(["th", "td"])
                 ]
 
         tbody = table.find("tbody")
@@ -46,16 +69,18 @@ class HTMLTableParser:
             td_cells = tr.find_all("td")
 
             if not headers and th_cells and not td_cells:
-                headers = [self._clean_text(th.get_text()) for th in th_cells]
+                headers = [self._clean_text(self._cell_text(th)) for th in th_cells]
                 continue
 
             if not headers and not rows:
-                headers = [self._clean_text(cell.get_text()) for cell in (th_cells or td_cells)]
+                headers = [
+                    self._clean_text(self._cell_text(cell)) for cell in (th_cells or td_cells)
+                ]
                 continue
 
             cells = tr.find_all(["td", "th"])
             if cells:
-                row_data = [self._clean_text(c.get_text()) for c in cells]
+                row_data = [self._clean_text(self._cell_text(c)) for c in cells]
                 if any(row_data):
                     rows.append(row_data)
 
@@ -73,11 +98,17 @@ class HTMLTableParser:
             raw_str=str(table),
         )
 
+    def _cell_text(self, cell: Tag) -> str:
+        parts: list[str] = []
+        for node in cell.descendants:
+            if isinstance(node, Tag) and node.name in _BREAK_TAGS:
+                parts.append(" ")
+            elif type(node) in (NavigableString, CData):
+                parts.append(str(node))
+        return "".join(parts)
+
     def _clean_text(self, text: str) -> str:
-        if not text:
-            return ""
-        cleaned = re.sub(r"\s+", " ", text).strip()
-        return cleaned
+        return re.sub(r"\s+", " ", text).strip()
 
     def _clean_header_label(self, text: str) -> str:
         cleaned = re.sub(r"[*_`]", "", text).strip()

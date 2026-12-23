@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import pytest
+from bs4 import BeautifulSoup
+
 from depicdocs.tables import (
     parse_html_table,
     parse_markdown_table,
@@ -105,3 +108,37 @@ def test_empty_inputs():
     assert parse_markdown_table("   ") is None
     assert parse_html_table("") is None
     assert parse_html_table("<p>No table here</p>") is None
+
+
+@pytest.mark.parametrize(
+    ("html", "expected"),
+    [
+        ("Line<br>Two", "Line Two"),
+        ("Line<br/>Two", "Line Two"),
+        ("Net<b>work</b>", "Network"),
+        ("<p>A</p><p>B</p>", "A B"),
+        ("<ul><li>x</li><li>y</li></ul>", "x y"),
+        ("A<!-- hidden -->B", "AB"),
+        ("X<script>alert(1)</script>Y", "XY"),
+        ("<style>td{}</style>Z", "Z"),
+        ("A<hr>B", "A B"),
+        ("A<blockquote>B</blockquote>", "A B"),
+        ("A<pre>B</pre>", "A B"),
+    ],
+)
+def test_c17_html_cell_text_boundaries(html, expected):
+    source = f"<table><tr><th>Item</th></tr><tr><td>{html}</td></tr></table>"
+    table = parse_html_table(source)
+    assert table is not None
+    assert table.rows == [[expected]]
+    assert table.raw_str == str(BeautifulSoup(source, "html.parser").table)
+
+
+def test_c17_html_header_preserves_break():
+    table = parse_html_table(
+        "<table><thead><tr><th>Unit<br>Price</th></tr></thead>"
+        "<tbody><tr><td>10</td></tr></tbody></table>"
+    )
+    assert table is not None
+    assert table.headers == ["Unit Price"]
+    assert "<th>Unit<br/>Price</th>" in table.raw_str
