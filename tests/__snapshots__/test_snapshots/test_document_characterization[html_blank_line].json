@@ -1,0 +1,65 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "text",
+      "content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>"
+    },
+    {
+      "chunk_type": "text",
+      "content": "<tr><td>Second</td></tr>\n</table>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<tr><td>Second</td></tr>\n</table>"
+    }
+  ],
+  "linearized": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>\n\n<tr><td>Second</td></tr>\n</table>",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "text",
+      "content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>"
+    },
+    {
+      "chunk_type": "text",
+      "content": "<tr><td>Second</td></tr>\n</table>",
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_content": "<tr><td>Second</td></tr>\n</table>"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_text": "<table>\n<tr><th>Item</th></tr>\n<tr><td>First</td></tr>",
+      "start_line": 1,
+      "type": "text"
+    },
+    {
+      "end_line": 6,
+      "metadata": {
+        "element": "html_block",
+        "heading_path": ""
+      },
+      "raw_text": "<tr><td>Second</td></tr>\n</table>",
+      "start_line": 5,
+      "type": "text"
+    }
+  ]
+}

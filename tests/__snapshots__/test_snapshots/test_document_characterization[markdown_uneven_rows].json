@@ -1,0 +1,63 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Units]\nItem: Alpha | Units: 1\nItem: Beta | Units: 2\nItem: Gamma | Units: 3\nItem: Delta | Units: 4\nItem: Short\nItem: Long | Units: 5",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 6,
+        "table_columns": [
+          "Item",
+          "Units"
+        ]
+      },
+      "raw_content": "| Item | Units |\n| --- | --- |\n| Alpha | 1 |\n| Beta | 2 |\n| Gamma | 3 |\n| Delta | 4 |\n| Short |  |\n| Long | 5 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Units]\nItem: Alpha | Units: 1\nItem: Beta | Units: 2\nItem: Gamma | Units: 3\nItem: Delta | Units: 4\nItem: Short\nItem: Long | Units: 5",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Units]\nItem: Alpha | Units: 1\nItem: Beta | Units: 2\nItem: Gamma | Units: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 3,
+        "sub_chunk_index": 0,
+        "table_columns": [
+          "Item",
+          "Units"
+        ]
+      },
+      "raw_content": "| Item | Units |\n| --- | --- |\n| Alpha | 1 |\n| Beta | 2 |\n| Gamma | 3 |"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Units]\nItem: Delta | Units: 4\nItem: Short\nItem: Long | Units: 5",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 3,
+        "sub_chunk_index": 1,
+        "table_columns": [
+          "Item",
+          "Units"
+        ]
+      },
+      "raw_content": "| Item | Units |\n| --- | --- |\n| Delta | 4 |\n| Short |  |\n| Long | 5 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 8,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Units |\n| --- | --- |\n| Alpha | 1 |\n| Beta | 2 |\n| Gamma | 3 |\n| Delta | 4 |\n| Short |\n| Long | 5 | surplus |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

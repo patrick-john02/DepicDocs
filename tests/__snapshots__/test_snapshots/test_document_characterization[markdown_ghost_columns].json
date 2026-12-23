@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Price]\nItem: Hats | Price: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Price"
+        ]
+      },
+      "raw_content": "| Item | Price |\n| --- | --- |\n| Hats | 3 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Price]\nItem: Hats | Price: 3",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Price]\nItem: Hats | Price: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Price"
+        ]
+      },
+      "raw_content": "| Item | Price |\n| --- | --- |\n| Hats | 3 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Price | Col3 |\n| --- | --- | --- |\n| Hats | 3 |  |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

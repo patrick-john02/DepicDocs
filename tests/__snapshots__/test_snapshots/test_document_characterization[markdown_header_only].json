@@ -1,0 +1,35 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "| Item | Reading |\n| --- | --- |",
+      "metadata": {
+        "heading_path": ""
+      },
+      "raw_content": "| Item | Reading |\n| --- | --- |"
+    }
+  ],
+  "linearized": "| Item | Reading |\n| --- | --- |",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "| Item | Reading |\n| --- | --- |",
+      "metadata": {
+        "heading_path": ""
+      },
+      "raw_content": "| Item | Reading |\n| --- | --- |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 2,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Reading |\n| --- | --- |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

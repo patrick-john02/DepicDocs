@@ -1,0 +1,37 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "text",
+      "content": "- Inventory\n\n  | Item | Units |\n  | --- | --- |\n  | Alpha | 1 |\n  | Beta | 2 |\n  | Gamma | 3 |\n  | Delta | 4 |",
+      "metadata": {
+        "element": "bullet_list",
+        "heading_path": ""
+      },
+      "raw_content": "- Inventory\n\n  | Item | Units |\n  | --- | --- |\n  | Alpha | 1 |\n  | Beta | 2 |\n  | Gamma | 3 |\n  | Delta | 4 |"
+    }
+  ],
+  "linearized": "- Inventory\n\n  | Item | Units |\n  | --- | --- |\n  | Alpha | 1 |\n  | Beta | 2 |\n  | Gamma | 3 |\n  | Delta | 4 |",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "text",
+      "content": "- Inventory\n\n  | Item | Units |\n  | --- | --- |\n  | Alpha | 1 |\n  | Beta | 2 |\n  | Gamma | 3 |\n  | Delta | 4 |",
+      "metadata": {
+        "element": "bullet_list",
+        "heading_path": ""
+      },
+      "raw_content": "- Inventory\n\n  | Item | Units |\n  | --- | --- |\n  | Alpha | 1 |\n  | Beta | 2 |\n  | Gamma | 3 |\n  | Delta | 4 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 8,
+      "metadata": {
+        "element": "bullet_list",
+        "heading_path": ""
+      },
+      "raw_text": "- Inventory\n\n  | Item | Units |\n  | --- | --- |\n  | Alpha | 1 |\n  | Beta | 2 |\n  | Gamma | 3 |\n  | Delta | 4 |",
+      "start_line": 1,
+      "type": "text"
+    }
+  ]
+}

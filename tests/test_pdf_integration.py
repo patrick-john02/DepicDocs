@@ -59,4 +59,4 @@ def test_real_pdf_pipeline_integration():
 if __name__ == "__main__":
     print(f"<!-- Self-authored PDF extracted with PyMuPDF4LLM {version('pymupdf4llm')}. -->")
     print()
-    print(extract_authored_pdf().strip())
+    print("\n".join(line.rstrip() for line in extract_authored_pdf().strip().splitlines()))

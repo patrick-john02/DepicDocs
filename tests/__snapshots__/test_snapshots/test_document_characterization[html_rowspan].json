@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Region",
+          "Units"
+        ]
+      },
+      "raw_content": "| Region | Units |\n| --- | --- |\n| West | 2 |\n| 3 |  |"
+    }
+  ],
+  "linearized": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: 3",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Region",
+          "Units"
+        ]
+      },
+      "raw_content": "| Region | Units |\n| --- | --- |\n| West | 2 |\n| 3 |  |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><tr><th>Region</th><th>Units</th></tr><tr><td rowspan='2'>West</td><td>2</td></tr><tr><td>3</td></tr></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}

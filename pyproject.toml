@@ -98,3 +98,7 @@ follow_imports_for_stubs = true
 [tool.coverage.run]
 source = ["depicdocs"]
 branch = true
+
+[tool.coverage.report]
+# Pre-fix baseline on Windows/Python 3.12 was 69.60% with PDF tests enabled.
+fail_under = 69

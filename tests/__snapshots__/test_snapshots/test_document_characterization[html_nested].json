@@ -1,0 +1,49 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Outer, Column_2, Column_3]\nOuter: Iteminner | Column_2: Item | Column_3: inner\nOuter: Item\nOuter: inner",
+      "metadata": {
+        "col_count": 3,
+        "heading_path": "",
+        "row_count": 3,
+        "table_columns": [
+          "Outer",
+          "Column_2",
+          "Column_3"
+        ]
+      },
+      "raw_content": "| Outer | Column_2 | Column_3 |\n| --- | --- | --- |\n| Iteminner | Item | inner |\n| Item |  |  |\n| inner |  |  |"
+    }
+  ],
+  "linearized": "[Columns: Outer, Column_2, Column_3]\nOuter: Iteminner | Column_2: Item | Column_3: inner\nOuter: Item\nOuter: inner",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Outer, Column_2, Column_3]\nOuter: Iteminner | Column_2: Item | Column_3: inner\nOuter: Item\nOuter: inner",
+      "metadata": {
+        "col_count": 3,
+        "heading_path": "",
+        "row_count": 3,
+        "table_columns": [
+          "Outer",
+          "Column_2",
+          "Column_3"
+        ]
+      },
+      "raw_content": "| Outer | Column_2 | Column_3 |\n| --- | --- | --- |\n| Iteminner | Item | inner |\n| Item |  |  |\n| inner |  |  |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><tr><th>Outer</th></tr><tr><td><table><tr><th>Item</th></tr><tr><td>inner</td></tr></table></td></tr></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}

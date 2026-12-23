@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Inventory, Column_2]\nInventory: Hats | Column_2: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Inventory",
+          "Column_2"
+        ]
+      },
+      "raw_content": "| Inventory | Column_2 |\n| --- | --- |\n| Hats | 3 |"
+    }
+  ],
+  "linearized": "[Columns: Inventory, Column_2]\nInventory: Hats | Column_2: 3",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Inventory, Column_2]\nInventory: Hats | Column_2: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Inventory",
+          "Column_2"
+        ]
+      },
+      "raw_content": "| Inventory | Column_2 |\n| --- | --- |\n| Hats | 3 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><tr><th colspan='2'>Inventory</th></tr><tr><td>Hats</td><td>3</td></tr></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}

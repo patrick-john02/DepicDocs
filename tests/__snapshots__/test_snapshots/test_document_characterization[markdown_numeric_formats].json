@@ -1,0 +1,63 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Reading]\nItem: 1 | Reading: -3\nItem: 2 | Reading: 1,200\nItem: 3 | Reading: 1.200,50 €\nItem: 4 | Reading: 5 kg\nItem: 5 | Reading: 4.5–5.0",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 5,
+        "table_columns": [
+          "Item",
+          "Reading"
+        ]
+      },
+      "raw_content": "| Item | Reading |\n| --- | --- |\n| 1 | -3 |\n| 2 | 1,200 |\n| 3 | 1.200,50 € |\n| 4 | 5 kg |\n| 5 | 4.5–5.0 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Reading]\nItem: 1 | Reading: -3\nItem: 2 | Reading: 1,200\nItem: 3 | Reading: 1.200,50 €\nItem: 4 | Reading: 5 kg\nItem: 5 | Reading: 4.5–5.0",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Reading]\nItem: 1 | Reading: -3\nItem: 2 | Reading: 1,200\nItem: 3 | Reading: 1.200,50 €",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 3,
+        "sub_chunk_index": 0,
+        "table_columns": [
+          "Item",
+          "Reading"
+        ]
+      },
+      "raw_content": "| Item | Reading |\n| --- | --- |\n| 1 | -3 |\n| 2 | 1,200 |\n| 3 | 1.200,50 € |"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Reading]\nItem: 4 | Reading: 5 kg\nItem: 5 | Reading: 4.5–5.0",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "sub_chunk_index": 1,
+        "table_columns": [
+          "Item",
+          "Reading"
+        ]
+      },
+      "raw_content": "| Item | Reading |\n| --- | --- |\n| 4 | 5 kg |\n| 5 | 4.5–5.0 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 7,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Reading |\n| --- | --- |\n| 1 | -3 |\n| 2 | 1,200 |\n| 3 | 1.200,50 € |\n| 4 | 5 kg |\n| 5 | 4.5–5.0 |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

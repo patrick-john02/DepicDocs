@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Value]\nItem: Alpha | Value: 1",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Value"
+        ]
+      },
+      "raw_content": "| Item | Value |\n| --- | --- |\n| Alpha | 1 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Value]\nItem: Alpha | Value: 1",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Value]\nItem: Alpha | Value: 1",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item",
+          "Value"
+        ]
+      },
+      "raw_content": "| Item | Value |\n| --- | --- |\n| Alpha | 1 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 4,
+      "metadata": {
+        "element": "table",
+        "heading_path": ""
+      },
+      "raw_text": "| Item | Value |\n| --- | --- |\n| Total |  |\n| Alpha | 1 |",
+      "start_line": 1,
+      "type": "table"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: Inside",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| Inside |"
+    }
+  ],
+  "linearized": "[Columns: Item]\nItem: Inside",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: Inside",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ]
+      },
+      "raw_content": "| Item |\n| --- |\n| Inside |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 3,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<div>Before</div>\n<table><tr><th>Item</th></tr><tr><td>Inside</td></tr></table>\n<p>After</p>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}
