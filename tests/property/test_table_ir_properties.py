@@ -1,7 +1,15 @@
+from dataclasses import replace
+
 from hypothesis import given
 from hypothesis import strategies as st
+from property.test_properties import clean_tables, html_table, markdown_table
 
+from depicdocs.frontends.html import table_from_html
+from depicdocs.frontends.markdown import table_from_markdown
 from depicdocs.ir import RawCell, build_table
+from depicdocs.tables.formatter import TableFormatter
+from depicdocs.tables.linearizer import linearize_table
+from depicdocs.tables.serialize import get_serializer
 
 
 @st.composite
@@ -41,3 +49,46 @@ def test_p10_grid_has_one_owner_per_slot(layout):
             ]
             assert owners == [cell]
             assert owners[0] is cell
+
+
+@given(span_layouts(), st.integers(0, 2))
+def test_p10_html_round_trip(layout, header_rows):
+    rows, height, _ = layout
+    header_rows = min(header_rows, height)
+    for row in range(header_rows):
+        rows[row] = [replace(cell, kind="header") for cell in rows[row]]
+    table = build_table(rows, header_rows=header_rows, source_format="synthetic", source_text="")
+    parsed = table_from_html(get_serializer("html").serialize(table))
+    assert parsed is not None
+    assert parsed.structurally_equal(table)
+    flat = table.to_table_data()
+    for cell in table.cells:
+        assert any(cell.text in header.split(" > ") for header in flat.headers) or any(
+            cell.text in row for row in flat.rows
+        )
+
+
+@given(
+    clean_tables(),
+    st.sampled_from([" | ", ", ", " "]),
+    st.sampled_from([": ", "="]),
+    st.sampled_from(["\n", ";"]),
+    st.booleans(),
+    st.booleans(),
+)
+def test_p13_flat_serializers_match_legacy(
+    table, separator, kv_separator, row_separator, skip_empty_cells, include_header_summary
+):
+    options = dict(
+        separator=separator,
+        kv_separator=kv_separator,
+        row_separator=row_separator,
+        skip_empty_cells=skip_empty_cells,
+        include_header_summary=include_header_summary,
+    )
+    for render, parse in ((markdown_table, table_from_markdown), (html_table, table_from_html)):
+        ir = parse(render(*table))
+        assert ir is not None
+        flat = ir.to_table_data()
+        assert get_serializer("kv_row").serialize(ir, **options) == linearize_table(flat, **options)
+        assert get_serializer("markdown").serialize(ir) == TableFormatter().to_markdown(flat)
