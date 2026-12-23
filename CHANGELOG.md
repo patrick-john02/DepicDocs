@@ -19,7 +19,9 @@
 - Preserve rows from every HTML body group and the footer in document order (C18).
 - Fall back to the source payload if the expanded table exceeds the grid size limit.
 
-## [0.2.0.dev2]
+## [0.2.0.dev2] - 2026-12-23
+
+Tagged at `aaa3a40` (hotfix merge), not at a later `main` tip.
 
 ### Changed
 
@@ -42,3 +44,7 @@
 ### Deprecated
 
 - The `depicdoc` import name emits a deprecation warning and is scheduled for removal in 0.3.
+
+## [0.2.0.dev1]
+
+The tag `v0.2.0.dev1` points at `5caaf02` and predates the C16 and C17 fixes.
