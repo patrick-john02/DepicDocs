@@ -18,7 +18,6 @@ for _name in (
     "models",
     "pipeline",
     "transforms",
-    "cli",
     "segmenter",
     "segmenter.segmenter",
     "tables",
