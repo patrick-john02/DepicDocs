@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [0.2.0.dev1]
+## [0.2.0.dev2]
 
 ### Changed
 
