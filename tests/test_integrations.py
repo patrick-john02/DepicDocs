@@ -94,3 +94,23 @@ def test_llama_index_adapter():
     assert node.text == "Search text"
     assert node.metadata["raw_content"] == "Original text"
     assert to_llama_index_nodes([chunk])[0].text == node.text
+
+
+def test_llama_index_embedding_keeps_search_payload_and_excludes_raw_table():
+    schema = pytest.importorskip("llama_index.core.schema")
+    chunk = ProcessedChunk("table", "Item: Alpha", "| Item |\n|---|\n| Alpha |")
+    node = chunk_to_llama_node(chunk)
+    embedding = node.get_content(metadata_mode=schema.MetadataMode.EMBED)
+    assert "Item: Alpha" in embedding
+    assert "| Item |" not in embedding
+    assert node.metadata["raw_content"] == chunk.raw_content
+    assert "| Item |" in node.get_content(metadata_mode=schema.MetadataMode.LLM)
+
+
+def test_llama_index_batch_accepts_custom_embedding_exclusions():
+    schema = pytest.importorskip("llama_index.core.schema")
+    chunk = ProcessedChunk("text", "Search text", "Raw", {"source": "Hidden"})
+    exclusions = ["raw_content", "source"]
+    node = to_llama_index_nodes([chunk], excluded_embed_keys=exclusions)[0]
+    assert node.excluded_embed_metadata_keys == exclusions
+    assert "Hidden" not in node.get_content(metadata_mode=schema.MetadataMode.EMBED)

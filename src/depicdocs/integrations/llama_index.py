@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -8,7 +9,22 @@ if TYPE_CHECKING:
     from depicdocs.models import ProcessedChunk
 
 
-def chunk_to_llama_node(chunk: ProcessedChunk) -> TextNode:
+DEFAULT_EXCLUDED_EMBED_KEYS = (
+    "raw_content",
+    "chunk_type",
+    "col_count",
+    "row_count",
+    "sub_chunk_index",
+    "parse_status",
+    "oversized",
+)
+
+
+def chunk_to_llama_node(
+    chunk: ProcessedChunk,
+    excluded_embed_keys: Sequence[str] = DEFAULT_EXCLUDED_EMBED_KEYS,
+) -> TextNode:
+    """Convert a chunk, keeping raw content in metadata and the LLM view by default."""
     try:
         from llama_index.core.schema import TextNode
     except ImportError as err:
@@ -24,8 +40,13 @@ def chunk_to_llama_node(chunk: ProcessedChunk) -> TextNode:
     return TextNode(
         text=chunk.content,
         metadata=metadata,
+        excluded_embed_metadata_keys=list(excluded_embed_keys),
     )
 
 
-def to_llama_index_nodes(chunks: list[ProcessedChunk]) -> list[TextNode]:
-    return [chunk_to_llama_node(chunk) for chunk in chunks]
+def to_llama_index_nodes(
+    chunks: list[ProcessedChunk],
+    excluded_embed_keys: Sequence[str] = DEFAULT_EXCLUDED_EMBED_KEYS,
+) -> list[TextNode]:
+    """Convert chunks using the given embedding metadata exclusions for every node."""
+    return [chunk_to_llama_node(chunk, excluded_embed_keys) for chunk in chunks]
