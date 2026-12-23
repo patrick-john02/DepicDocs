@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any
 
@@ -7,6 +8,8 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from depicdocs.models import DocumentSegment
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_DIAGRAM_LANGUAGES: set[str] = {
     "mermaid",
@@ -356,7 +359,8 @@ class DocumentSegmenter:
     def _get_token_lines(self, token: Token, lines: list[str]) -> tuple[int, int]:
         if token.map:
             return token.map[0], token.map[1]
-        return 0, len(lines)
+        logger.debug("Token %s has no source line map", token.type)
+        return 0, 0
 
     def _slice_lines(self, lines: list[str], start: int, end: int) -> str:
         return "\n".join(lines[start:end])

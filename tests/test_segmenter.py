@@ -1,7 +1,19 @@
 from __future__ import annotations
 
-from depicdocs.segmenter import segment_document
+from markdown_it.token import Token
 
+from depicdocs import DocumentSegmenter, segment_document
+
+
+def test_mapless_plugin_token_does_not_duplicate_document():
+    segmenter = DocumentSegmenter(merge_consecutive_text=False)
+
+    def add_unmapped_fence(state):
+        state.tokens.append(Token("fence", "code", 0))
+
+    segmenter.md.core.ruler.push("unmapped_fence", add_unmapped_fence)
+    assert segmenter._get_token_lines(Token("fence", "code", 0), ["Paragraph"]) == (0, 0)
+    assert [segment.raw_text for segment in segmenter.segment("Paragraph")] == ["Paragraph"]
 
 def test_empty_document():
     assert segment_document("") == []
