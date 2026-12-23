@@ -1,0 +1,1 @@
+<table><thead><tr><th>Item</th><th>Qty</th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody><tbody><tr><td>B</td><td>2</td></tr></tbody><tfoot><tr><td>Total</td><td>3</td></tr></tfoot></table>

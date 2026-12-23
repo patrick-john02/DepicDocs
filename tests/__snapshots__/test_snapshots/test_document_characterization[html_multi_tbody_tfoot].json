@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Qty]\nItem: A | Qty: 1\nItem: B | Qty: 2\nItem: Total | Qty: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 3,
+        "table_columns": [
+          "Item",
+          "Qty"
+        ]
+      },
+      "raw_content": "| Item | Qty |\n| --- | --- |\n| A | 1 |\n| B | 2 |\n| Total | 3 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Qty]\nItem: A | Qty: 1\nItem: B | Qty: 2\nItem: Total | Qty: 3",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Qty]\nItem: A | Qty: 1\nItem: B | Qty: 2\nItem: Total | Qty: 3",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 3,
+        "table_columns": [
+          "Item",
+          "Qty"
+        ]
+      },
+      "raw_content": "| Item | Qty |\n| --- | --- |\n| A | 1 |\n| B | 2 |\n| Total | 3 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><thead><tr><th>Item</th><th>Qty</th></tr></thead><tbody><tr><td>A</td><td>1</td></tr></tbody><tbody><tr><td>B</td><td>2</td></tr></tbody><tfoot><tr><td>Total</td><td>3</td></tr></tfoot></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}

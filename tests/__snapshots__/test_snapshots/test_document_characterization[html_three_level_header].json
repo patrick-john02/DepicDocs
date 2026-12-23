@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Warehouse > Inventory > Item, Warehouse > Inventory > Count]\nWarehouse > Inventory > Item: Canvas | Warehouse > Inventory > Count: 12",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Warehouse > Inventory > Item",
+          "Warehouse > Inventory > Count"
+        ]
+      },
+      "raw_content": "| Warehouse > Inventory > Item | Warehouse > Inventory > Count |\n| --- | --- |\n| Canvas | 12 |"
+    }
+  ],
+  "linearized": "[Columns: Warehouse > Inventory > Item, Warehouse > Inventory > Count]\nWarehouse > Inventory > Item: Canvas | Warehouse > Inventory > Count: 12",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Warehouse > Inventory > Item, Warehouse > Inventory > Count]\nWarehouse > Inventory > Item: Canvas | Warehouse > Inventory > Count: 12",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Warehouse > Inventory > Item",
+          "Warehouse > Inventory > Count"
+        ]
+      },
+      "raw_content": "| Warehouse > Inventory > Item | Warehouse > Inventory > Count |\n| --- | --- |\n| Canvas | 12 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><thead><tr><th colspan=\"2\">Warehouse</th></tr><tr><th colspan=\"2\">Inventory</th></tr><tr><th>Item</th><th>Count</th></tr></thead><tbody><tr><td>Canvas</td><td>12</td></tr></tbody></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}
