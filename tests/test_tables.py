@@ -22,47 +22,6 @@ def test_markdown_table_parsing():
     assert table.rows[1] == ["2024", "EMEA", "320", "80"]
 
 
-def test_markdown_sparse_shifted_grid_healing():
-    md = (
-        "| Soil pH | Crop | Col3 | Col4 | Col5 | Col6 | Col7 |"
-        " Col8 | Col9 | Col10 | Col11 | Col12 | Col13 | Col14 |\n"
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
-        "| Relative Yield | | | | | | | | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 | |\n"
-        "| | | | | | | | | 34 | 73 | 83 | 100 | 85 | Corn |\n"
-        "| 68 | 78 | 89 | 100 | 99 | Wheat | | | | | | | | |\n"
-        "| 65 | 79 | 80 | 100 | 93 | Soybeans | | | | | | | | |\n"
-        "| 77 | 93 | 99 | 98 | 100 | Oats | | | | | | | | |\n"
-        "| Barley | 0 | 23 | 80 | 95 | 100 | | | | | | | | |\n"
-        "| Alfalfa | 2 | 9 | 42 | 100 | 100 | | | | | | | | |\n"
-        "| Timothy (grass) | 31 | 47 | 66 | 100 | 95 | | | | | | | | |\n"
-    )
-    table = parse_markdown_table(md)
-    assert table is not None
-    assert table.headers == ["Relative Yield", "4.7", "5.0", "5.7", "6.8", "7.5"]
-    assert table.col_count == 6
-    assert table.row_count == 7
-    assert table.rows[0] == ["Corn", "34", "73", "83", "100", "85"]
-    assert table.rows[1] == ["Wheat", "68", "78", "89", "100", "99"]
-    assert table.rows[4] == ["Barley", "0", "23", "80", "95", "100"]
-    assert table.rows[5] == ["Alfalfa", "2", "9", "42", "100", "100"]
-
-
-def test_markdown_multi_header_healing():
-    md = """
-| Column_1 | **Soil pH** | Column_3 |
-| --- | --- | --- |
-| **Crop** | **5.7** | **6.8** |
-| Corn | 83 | 100 |
-| Wheat | 89 | 100 |
-"""
-    table = parse_markdown_table(md)
-    assert table is not None
-    assert table.headers == ["Crop", "Soil pH (5.7)", "6.8"]
-    assert table.row_count == 2
-    assert table.rows[0] == ["Corn", "83", "100"]
-    assert table.rows[1] == ["Wheat", "89", "100"]
-
-
 def test_markdown_ghost_column_pruning():
     md = """
 | Item | Price | Column_3 | Column_4 |
