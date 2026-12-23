@@ -59,8 +59,8 @@ def table_from_tokens(
     raise ValueError("Missing table_close token")
 
 
-def _iter_markdown_tables(source: str) -> Iterator[Table]:
-    tokens = _MD.parse(source.strip())
+def _iter_markdown_tables(source: str, parser: MarkdownIt = _MD) -> Iterator[Table]:
+    tokens = parser.parse(source.strip())
     index = 0
     while index < len(tokens):
         if tokens[index].type == "table_open":
@@ -75,11 +75,13 @@ def table_from_markdown(source: str) -> Table | None:
     return next(_iter_markdown_tables(source), None)
 
 
-def _legacy_markdown_rows(source: str) -> tuple[list[str], list[list[str]]]:
+def _legacy_markdown_rows(
+    source: str, parser: MarkdownIt = _MD
+) -> tuple[list[str], list[list[str]]]:
     # The legacy facade uses the final table's headers and all tables' data rows.
     headers: list[str] = []
     rows: list[list[str]] = []
-    for table in _iter_markdown_tables(source):
+    for table in _iter_markdown_tables(source, parser):
         headers = table.flat_header_texts()
         rows.extend(table.flat_data_rows())
     return headers, rows

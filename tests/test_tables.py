@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-from bs4 import BeautifulSoup
 
 from depicdocs.tables import (
     parse_html_table,
@@ -131,7 +130,7 @@ def test_c17_html_cell_text_boundaries(html, expected):
     table = parse_html_table(source)
     assert table is not None
     assert table.rows == [[expected]]
-    assert table.raw_str == str(BeautifulSoup(source, "html.parser").table)
+    assert table.raw_str == source
 
 
 def test_c17_html_header_preserves_break():
@@ -141,7 +140,7 @@ def test_c17_html_header_preserves_break():
     )
     assert table is not None
     assert table.headers == ["Unit Price"]
-    assert "<th>Unit<br/>Price</th>" in table.raw_str
+    assert "<th>Unit<br>Price</th>" in table.raw_str
 
 
 def test_c18_html_parser_preserves_all_body_groups_and_footer():

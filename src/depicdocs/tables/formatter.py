@@ -43,15 +43,16 @@ class TableFormatter:
         return _markdown_from_data(table)
 
     def _tables(self, table_str: str) -> Iterable[tuple[TableData, int]]:
+        parse = self.parse_any_table
         if (
-            type(self).parse_any_table is TableFormatter.parse_any_table
+            getattr(parse, "__func__", None) is TableFormatter.parse_any_table
             and "<table" in table_str.lower()
         ):
             html = table_from_html(table_str)
             if html is not None:
                 yield from _iter_html_table_data(html)
         else:
-            result = self.parse_any_table(table_str)
+            result = parse(table_str)
             if result is not None and result.rows:
                 yield result, 0
 
@@ -66,13 +67,13 @@ class TableFormatter:
 
         status = "failed"
         try:
-            chunks = [
-                chunk
-                for data, depth in self._tables(table_str)
-                for chunk in self._format_table(data, depth, metadata)
-            ]
-            if chunks:
-                return chunks
+            tables = list(self._tables(table_str))
+            if tables:
+                return [
+                    chunk
+                    for data, depth in tables
+                    for chunk in self._format_table(data, depth, metadata)
+                ]
         except TableTooLarge:
             status = "too_large"
         return [

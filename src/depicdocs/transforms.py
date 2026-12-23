@@ -26,7 +26,10 @@ def linearize_document(
 
     for seg in segments:
         if seg.type == "table":
-            table_data = parse_markdown_table(seg.raw_text)
+            try:
+                table_data = parse_markdown_table(seg.raw_text)
+            except TableTooLarge:
+                table_data = None
             if table_data and table_data.rows:
                 linearized = linearize_table(
                     table_data,

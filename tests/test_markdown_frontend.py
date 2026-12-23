@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 
 from depicdocs.frontends.markdown import table_from_markdown
-from depicdocs.tables.markdown_parser import parse_markdown_table
+from depicdocs.tables.markdown_parser import MarkdownTableParser, parse_markdown_table
 
 
 def test_shared_markdown_parser_is_thread_safe():
@@ -21,3 +21,11 @@ def test_new_frontend_returns_only_the_first_table():
     assert legacy is not None
     assert legacy.headers == ["B"]
     assert legacy.rows == [["1"], ["2"]]
+
+
+def test_legacy_parser_customization_is_local():
+    custom = MarkdownTableParser()
+    custom.md.disable("table")
+    source = "| A |\n|---|\n| 1 |"
+    assert custom.parse(source) is None
+    assert parse_markdown_table(source) is not None
