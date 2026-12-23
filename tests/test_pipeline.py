@@ -61,6 +61,7 @@ graph LR
 Client --> Server
 ```
 """
+
     async def mock_vlm(input_data: str) -> str:
         if "arch.png" in input_data:
             return "A client-server cloud infrastructure diagram."

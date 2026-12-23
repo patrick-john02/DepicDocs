@@ -29,8 +29,7 @@ class HTMLTableParser:
             header_row = thead.find("tr")
             if header_row and isinstance(header_row, Tag):
                 headers = [
-                    self._clean_text(th.get_text())
-                    for th in header_row.find_all(["th", "td"])
+                    self._clean_text(th.get_text()) for th in header_row.find_all(["th", "td"])
                 ]
 
         tbody = table.find("tbody")
@@ -51,10 +50,7 @@ class HTMLTableParser:
                 continue
 
             if not headers and not rows:
-                headers = [
-                    self._clean_text(cell.get_text())
-                    for cell in (th_cells or td_cells)
-                ]
+                headers = [self._clean_text(cell.get_text()) for cell in (th_cells or td_cells)]
                 continue
 
             cells = tr.find_all(["td", "th"])
@@ -192,9 +188,7 @@ class HTMLTableParser:
         padded_rows = [r + [""] * (max_cols - len(r)) for r in rows]
 
         # Multi-header merging heuristic
-        if padded_rows and self._is_sub_header_row(
-            padded_rows[0], padded_headers, padded_rows[1:]
-        ):
+        if padded_rows and self._is_sub_header_row(padded_rows[0], padded_headers, padded_rows[1:]):
             sub_headers = padded_rows.pop(0)
             merged_headers: list[str] = []
             for top, sub in zip(padded_headers, sub_headers):
@@ -218,9 +212,7 @@ class HTMLTableParser:
         active_indices: list[int] = []
         for col_idx in range(max_cols):
             h_val = padded_headers[col_idx] if col_idx < len(padded_headers) else ""
-            has_data = any(
-                r[col_idx].strip() for r in padded_rows if col_idx < len(r)
-            )
+            has_data = any(r[col_idx].strip() for r in padded_rows if col_idx < len(r))
             if not self._is_generic_header(h_val) or has_data:
                 active_indices.append(col_idx)
 
@@ -235,9 +227,7 @@ class HTMLTableParser:
 
         final_rows: list[list[str]] = []
         for r in padded_rows:
-            row_data = [
-                r[idx].strip() if idx < len(r) else "" for idx in active_indices
-            ]
+            row_data = [r[idx].strip() if idx < len(r) else "" for idx in active_indices]
             if any(row_data):
                 final_rows.append(row_data)
 

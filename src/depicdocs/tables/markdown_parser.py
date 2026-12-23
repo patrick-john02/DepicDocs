@@ -206,9 +206,7 @@ class MarkdownTableParser:
         padded_rows = [r + [""] * (max_cols - len(r)) for r in rows]
 
         # Multi-header merging heuristic
-        if padded_rows and self._is_sub_header_row(
-            padded_rows[0], padded_headers, padded_rows[1:]
-        ):
+        if padded_rows and self._is_sub_header_row(padded_rows[0], padded_headers, padded_rows[1:]):
             sub_headers = padded_rows.pop(0)
             merged_headers: list[str] = []
             for top, sub in zip(padded_headers, sub_headers):
@@ -238,9 +236,7 @@ class MarkdownTableParser:
         active_indices: list[int] = []
         for col_idx in range(max_cols):
             h_val = padded_headers[col_idx] if col_idx < len(padded_headers) else ""
-            has_data = any(
-                r[col_idx].strip() for r in clean_rows if col_idx < len(r)
-            )
+            has_data = any(r[col_idx].strip() for r in clean_rows if col_idx < len(r))
             if not self._is_generic_header(h_val) or has_data:
                 active_indices.append(col_idx)
 
@@ -255,9 +251,7 @@ class MarkdownTableParser:
 
         final_rows: list[list[str]] = []
         for r in clean_rows:
-            row_data = [
-                r[idx].strip() if idx < len(r) else "" for idx in active_indices
-            ]
+            row_data = [r[idx].strip() if idx < len(r) else "" for idx in active_indices]
             if any(row_data):
                 final_rows.append(row_data)
 

@@ -92,10 +92,10 @@ pipeline = DepicPipeline(
 chunks = pipeline.process(markdown_text)
 
 for chunk in chunks:
-    print(chunk.chunk_type)   # "table", "text", "diagram", "image"
-    print(chunk.content)      # Search payload (for Vector DB)
+    print(chunk.chunk_type)  # "table", "text", "diagram", "image"
+    print(chunk.content)  # Search payload (for Vector DB)
     print(chunk.raw_content)  # Generation payload (for LLM display)
-    print(chunk.metadata)     # {"heading_path": "...", "table_columns": [...], ...}
+    print(chunk.metadata)  # {"heading_path": "...", "table_columns": [...], ...}
 ```
 
 ---

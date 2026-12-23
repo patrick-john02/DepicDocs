@@ -32,8 +32,7 @@ class TableFormatter:
         header_line = "| " + " | ".join(headers) + " |"
         sep_line = "| " + " | ".join(["---"] * len(headers)) + " |"
         row_lines = [
-            "| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |"
-            for row in table.rows
+            "| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in table.rows
         ]
         return "\n".join([header_line, sep_line] + row_lines)
 

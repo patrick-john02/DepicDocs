@@ -106,9 +106,7 @@ def main() -> None:
         "process", help="Process document into structured RAG chunks (JSON)"
     )
     p_proc.add_argument("input", help="Path to input Markdown/HTML file")
-    p_proc.add_argument(
-        "-o", "--output", help="Path to output JSON file (default: stdout)"
-    )
+    p_proc.add_argument("-o", "--output", help="Path to output JSON file (default: stdout)")
     p_proc.add_argument(
         "--chunk-size",
         type=int,
@@ -133,9 +131,7 @@ def main() -> None:
         help="Exclude [Columns: ...] header summary",
     )
 
-    p_seg = subparsers.add_parser(
-        "segment", help="Inspect and list detected document segments"
-    )
+    p_seg = subparsers.add_parser("segment", help="Inspect and list detected document segments")
     p_seg.add_argument("input", help="Path to input Markdown/HTML file")
 
     args = parser.parse_args()

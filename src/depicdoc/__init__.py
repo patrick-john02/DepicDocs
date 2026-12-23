@@ -15,9 +15,19 @@ from depicdocs import __all__ as __all__  # noqa: E402
 from depicdocs import __version__ as __version__  # noqa: E402
 
 for _name in (
-    "models", "pipeline", "transforms", "cli", "segmenter", "segmenter.segmenter",
-    "tables", "tables.formatter", "tables.html_parser", "tables.linearizer",
-    "tables.markdown_parser", "integrations", "integrations.langchain",
+    "models",
+    "pipeline",
+    "transforms",
+    "cli",
+    "segmenter",
+    "segmenter.segmenter",
+    "tables",
+    "tables.formatter",
+    "tables.html_parser",
+    "tables.linearizer",
+    "tables.markdown_parser",
+    "integrations",
+    "integrations.langchain",
     "integrations.llama_index",
 ):
     _module = import_module(f"depicdocs.{_name}")
