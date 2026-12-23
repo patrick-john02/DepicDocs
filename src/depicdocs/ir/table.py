@@ -128,6 +128,7 @@ def build_table(
     source_text: str,
     nested: Sequence[Table] = (),
     max_cells: int = 200_000,
+    row_group_ends: Sequence[int] | None = None,
 ) -> Table:
     """Build a provisional grid and enforce the slot budget before filling spans."""
     n_rows = len(rows)
@@ -147,10 +148,13 @@ def build_table(
         for input_col, raw in enumerate(raw_row):
             while (row, col) in occupied:
                 col += 1
-            rowspan = min(max(raw.rowspan, 1), 65_534, n_rows - row)
+            requested_rowspan = raw.rowspan
+            if requested_rowspan == 0 and row_group_ends is not None:
+                requested_rowspan = row_group_ends[row] - row
+            rowspan = min(max(requested_rowspan, 1), 65_534, n_rows - row)
             colspan = min(max(raw.colspan, 1), 1_000)
             location = (row, input_col)
-            if (rowspan, colspan) != (raw.rowspan, raw.colspan):
+            if (rowspan, colspan) != (requested_rowspan, raw.colspan):
                 repairs.append(
                     Repair(
                         SPAN_CLAMPED,
