@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import pytest
 from markdown_it.token import Token
 
-from depicdocs import DocumentSegmenter, segment_document
+from depicdocs import DepicPipeline, DocumentSegmenter, segment_document
 
 
 def test_mapless_plugin_token_does_not_duplicate_document():
@@ -250,3 +251,34 @@ def test_unclosed_tables_do_not_repeat_lookahead(monkeypatch):
     assert all(seg.metadata["unclosed_table"] for seg in segments[:-1])
     assert segments[-1].type == "html_table"
     assert calls <= 4 * len(segments)
+
+
+_C16_DOCUMENT = "Intro line\x0cpage two text\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\nAfter."
+
+
+def test_c16_form_feed_preserves_content():
+    segments = segment_document(_C16_DOCUMENT)
+    assert any(segment.type == "table" and "| 1 | 2 |" in segment.raw_text for segment in segments)
+    assert any("page two text" in segment.raw_text for segment in segments)
+    assert any("After." in segment.raw_text for segment in segments)
+
+
+def test_c16_pipeline_keeps_table_after_form_feed():
+    chunks = DepicPipeline().process(_C16_DOCUMENT)
+    assert any("A: 1 | B: 2" in chunk.content for chunk in chunks)
+    assert any(chunk.content == "After." for chunk in chunks)
+
+
+@pytest.mark.parametrize("separator", tuple("\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029"))
+def test_c16_each_separator(separator):
+    segments = segment_document(_C16_DOCUMENT.replace("\x0c", separator))
+    assert any(f"line{separator}page" in segment.raw_text for segment in segments)
+    assert any("| 1 | 2 |" in segment.raw_text for segment in segments)
+    assert any("After." in segment.raw_text for segment in segments)
+
+
+def test_c16_newline_rule_matches_markdown_it():
+    from depicdocs.segmenter.segmenter import _LINE_BREAK_RE
+
+    normalize = pytest.importorskip("markdown_it.rules_core.normalize")
+    assert normalize.NEWLINES_RE.pattern == _LINE_BREAK_RE.pattern

@@ -14,6 +14,9 @@ from depicdocs.models import DocumentSegment
 
 logger = logging.getLogger(__name__)
 
+# Match markdown-it rules_core.normalize.NEWLINES_RE so token maps index these lines.
+_LINE_BREAK_RE = re.compile(r"\r\n?|\n")
+
 DEFAULT_DIAGRAM_LANGUAGES: set[str] = {
     "mermaid",
     "plantuml",
@@ -76,7 +79,7 @@ class DocumentSegmenter:
         if not text or not text.strip():
             return []
 
-        lines = text.splitlines(keepends=False)
+        lines = _LINE_BREAK_RE.split(text)
         tokens: list[Token] = self.md.parse(text)
 
         raw_segments: list[DocumentSegment] = []
