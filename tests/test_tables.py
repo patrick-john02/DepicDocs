@@ -142,3 +142,16 @@ def test_c17_html_header_preserves_break():
     assert table is not None
     assert table.headers == ["Unit Price"]
     assert "<th>Unit<br/>Price</th>" in table.raw_str
+
+
+def test_c18_html_parser_preserves_all_body_groups_and_footer():
+    source = (
+        "<table><thead><tr><th>Item</th><th>Qty</th></tr></thead>"
+        "<tbody><tr><td>A</td><td>1</td></tr></tbody>"
+        "<tbody><tr><td>B</td><td>2</td></tr></tbody>"
+        "<tfoot><tr><td>Total</td><td>3</td></tr></tfoot></table>"
+    )
+    table = parse_html_table(f"  {source}  ")
+    assert table is not None
+    assert table.raw_str == source
+    assert table.rows == [["A", "1"], ["B", "2"], ["Total", "3"]]

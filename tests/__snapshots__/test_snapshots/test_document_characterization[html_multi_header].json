@@ -2,34 +2,34 @@
   "chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Inventory, Column_2]\nInventory: Hats | Column_2: 3",
+      "content": "[Columns: Inventory > Item, Inventory > Units]\nInventory > Item: Hats | Inventory > Units: 3",
       "metadata": {
         "col_count": 2,
         "heading_path": "",
         "row_count": 1,
         "table_columns": [
-          "Inventory",
-          "Column_2"
+          "Inventory > Item",
+          "Inventory > Units"
         ]
       },
-      "raw_content": "| Inventory | Column_2 |\n| --- | --- |\n| Hats | 3 |"
+      "raw_content": "| Inventory > Item | Inventory > Units |\n| --- | --- |\n| Hats | 3 |"
     }
   ],
-  "linearized": "[Columns: Inventory, Column_2]\nInventory: Hats | Column_2: 3",
+  "linearized": "[Columns: Inventory > Item, Inventory > Units]\nInventory > Item: Hats | Inventory > Units: 3",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Inventory, Column_2]\nInventory: Hats | Column_2: 3",
+      "content": "[Columns: Inventory > Item, Inventory > Units]\nInventory > Item: Hats | Inventory > Units: 3",
       "metadata": {
         "col_count": 2,
         "heading_path": "",
         "row_count": 1,
         "table_columns": [
-          "Inventory",
-          "Column_2"
+          "Inventory > Item",
+          "Inventory > Units"
         ]
       },
-      "raw_content": "| Inventory | Column_2 |\n| --- | --- |\n| Hats | 3 |"
+      "raw_content": "| Inventory > Item | Inventory > Units |\n| --- | --- |\n| Hats | 3 |"
     }
   ],
   "segments": [

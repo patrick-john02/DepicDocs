@@ -64,7 +64,6 @@ def test_sparse_grid_preserves_column_positions():
     assert table.rows[0] == ["Alpha", "", "9"]
 
 
-@pytest.mark.xfail(reason="C4: HTML cell spans are ignored, M1", raises=AssertionError)
 def test_html_respects_rowspan_and_colspan():
     table = parse_html_table(
         "<table><tr><th>Item</th><th colspan='2'>Counts</th></tr>"
