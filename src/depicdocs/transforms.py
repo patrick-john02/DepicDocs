@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from depicdoc.segmenter.segmenter import DocumentSegmenter
-from depicdoc.tables.html_parser import parse_html_table
-from depicdoc.tables.linearizer import linearize_table
-from depicdoc.tables.markdown_parser import parse_markdown_table
+from depicdocs.segmenter.segmenter import DocumentSegmenter
+from depicdocs.tables.html_parser import parse_html_table
+from depicdocs.tables.linearizer import linearize_table
+from depicdocs.tables.markdown_parser import parse_markdown_table
 
 
 def linearize_document(

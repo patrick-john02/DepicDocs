@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from depicdoc.models import TableData
-from depicdoc.tables.formatter import TableFormatter
+from depicdocs.models import TableData
+from depicdocs.tables.formatter import TableFormatter
 
 
 def test_markdown_table_formatting():

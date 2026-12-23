@@ -26,12 +26,12 @@ class ProcessedChunk:
         }
 
     def to_langchain_document(self) -> Document:
-        from depicdoc.integrations.langchain import chunk_to_langchain_document
+        from depicdocs.integrations.langchain import chunk_to_langchain_document
 
         return chunk_to_langchain_document(self)
 
     def to_llama_node(self) -> TextNode:
-        from depicdoc.integrations.llama_index import chunk_to_llama_node
+        from depicdocs.integrations.llama_index import chunk_to_llama_node
 
         return chunk_to_llama_node(self)
 

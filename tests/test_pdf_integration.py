@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from depicdoc import DepicPipeline, linearize_document, segment_document
+from depicdocs import DepicPipeline, linearize_document, segment_document
 
 try:
     import pymupdf4llm
@@ -16,9 +16,9 @@ except ImportError:
 
 @pytest.mark.skipif(not HAS_PYMUPDF, reason="pymupdf4llm is required for real PDF integration test")
 def test_real_pdf_pipeline_integration():
-    pdf_path = Path(__file__).parents[2] / "samples" / "pH-Soil-Health-Guide_0.pdf"
+    pdf_path = Path(__file__).parents[1] / "samples" / "pH-Soil-Health-Guide_0.pdf"
     if not pdf_path.exists():
-        pdf_path = Path(__file__).parents[2] / "pH-Soil-Health-Guide_0.pdf"
+        pdf_path = Path(__file__).parents[1] / "pH-Soil-Health-Guide_0.pdf"
 
     assert pdf_path.exists(), f"Sample PDF not found at {pdf_path}"
 

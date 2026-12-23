@@ -1,59 +1,26 @@
-from __future__ import annotations
+"""Compatibility alias for the legacy import name."""
 
-from depicdoc.integrations import (
-    chunk_to_langchain_document,
-    chunk_to_llama_node,
-    to_langchain_documents,
-    to_llama_index_nodes,
-)
-from depicdoc.models import (
-    ChunkType,
-    DocumentSegment,
-    ProcessedChunk,
-    TableData,
-)
-from depicdoc.pipeline import (
-    DepicPipeline,
-)
-from depicdoc.segmenter import (
-    DocumentSegmenter,
-    segment_document,
-)
-from depicdoc.tables import (
-    HTMLTableParser,
-    MarkdownTableParser,
-    TableFormatter,
-    TableLinearizer,
-    format_table_chunks,
-    linearize_table,
-    parse_html_table,
-    parse_markdown_table,
-)
-from depicdoc.transforms import (
-    linearize_document,
+from importlib import import_module
+import sys
+import warnings
+
+warnings.warn(
+    "'depicdoc' is deprecated; import 'depicdocs' instead. The alias will be removed in 0.3.",
+    DeprecationWarning,
+    stacklevel=2,
 )
 
-__version__ = "0.1.0"
+from depicdocs import *  # noqa: E402,F403
+from depicdocs import __all__ as __all__  # noqa: E402
+from depicdocs import __version__ as __version__  # noqa: E402
 
-__all__ = [
-    "ChunkType",
-    "DepicPipeline",
-    "DocumentSegment",
-    "DocumentSegmenter",
-    "HTMLTableParser",
-    "MarkdownTableParser",
-    "ProcessedChunk",
-    "TableData",
-    "TableFormatter",
-    "TableLinearizer",
-    "chunk_to_langchain_document",
-    "chunk_to_llama_node",
-    "format_table_chunks",
-    "linearize_document",
-    "linearize_table",
-    "parse_html_table",
-    "parse_markdown_table",
-    "segment_document",
-    "to_langchain_documents",
-    "to_llama_index_nodes",
-]
+for _name in (
+    "models", "pipeline", "transforms", "cli", "segmenter", "segmenter.segmenter",
+    "tables", "tables.formatter", "tables.html_parser", "tables.linearizer",
+    "tables.markdown_parser", "integrations", "integrations.langchain",
+    "integrations.llama_index",
+):
+    _module = import_module(f"depicdocs.{_name}")
+    sys.modules[f"{__name__}.{_name}"] = _module
+    if "." not in _name:
+        globals()[_name] = _module

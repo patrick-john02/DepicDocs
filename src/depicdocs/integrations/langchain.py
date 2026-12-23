@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from langchain_core.documents import Document
 
-    from depicdoc.models import ProcessedChunk
+    from depicdocs.models import ProcessedChunk
 
 
 def chunk_to_langchain_document(chunk: ProcessedChunk) -> Document:
@@ -14,7 +14,7 @@ def chunk_to_langchain_document(chunk: ProcessedChunk) -> Document:
     except ImportError as err:
         raise ImportError(
             "langchain-core is required for LangChain integration. "
-            "Install it via `pip install langchain-core` or `pip install depicdocs[integrations]`."
+            "Install it via `pip install depicdocs[langchain]` or `pip install depicdocs[integrations]`."
         ) from err
 
     metadata: dict[str, Any] = dict(chunk.metadata)

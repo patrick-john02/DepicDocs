@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from llama_index.core.schema import TextNode
 
-    from depicdoc.models import ProcessedChunk
+    from depicdocs.models import ProcessedChunk
 
 
 def chunk_to_llama_node(chunk: ProcessedChunk) -> TextNode:
@@ -14,7 +14,7 @@ def chunk_to_llama_node(chunk: ProcessedChunk) -> TextNode:
     except ImportError as err:
         raise ImportError(
             "llama-index-core is required for LlamaIndex integration. "
-            "Install it via `pip install llama-index-core`."
+            "Install it via `pip install depicdocs[llamaindex]`."
         ) from err
 
     metadata: dict[str, Any] = dict(chunk.metadata)

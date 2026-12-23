@@ -4,9 +4,9 @@ import inspect
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING
 
-from depicdoc.models import ProcessedChunk
-from depicdoc.segmenter.segmenter import DocumentSegmenter
-from depicdoc.tables.formatter import TableFormatter
+from depicdocs.models import ProcessedChunk
+from depicdocs.segmenter.segmenter import DocumentSegmenter
+from depicdocs.tables.formatter import TableFormatter
 
 if TYPE_CHECKING:
     from langchain_core.documents import Document
@@ -212,25 +212,25 @@ class DepicPipeline:
         return results
 
     def process_to_langchain(self, text: str) -> list[Document]:
-        from depicdoc.integrations.langchain import to_langchain_documents
+        from depicdocs.integrations.langchain import to_langchain_documents
 
         chunks = self.process(text)
         return to_langchain_documents(chunks)
 
     def process_to_llama_index(self, text: str) -> list[TextNode]:
-        from depicdoc.integrations.llama_index import to_llama_index_nodes
+        from depicdocs.integrations.llama_index import to_llama_index_nodes
 
         chunks = self.process(text)
         return to_llama_index_nodes(chunks)
 
     async def aprocess_to_langchain(self, text: str) -> list[Document]:
-        from depicdoc.integrations.langchain import to_langchain_documents
+        from depicdocs.integrations.langchain import to_langchain_documents
 
         chunks = await self.aprocess(text)
         return to_langchain_documents(chunks)
 
     async def aprocess_to_llama_index(self, text: str) -> list[TextNode]:
-        from depicdoc.integrations.llama_index import to_llama_index_nodes
+        from depicdocs.integrations.llama_index import to_llama_index_nodes
 
         chunks = await self.aprocess(text)
         return to_llama_index_nodes(chunks)

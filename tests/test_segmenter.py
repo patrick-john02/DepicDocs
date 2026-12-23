@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from depicdoc.segmenter import segment_document
+from depicdocs.segmenter import segment_document
 
 
 def test_empty_document():

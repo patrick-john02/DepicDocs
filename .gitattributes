@@ -1,0 +1,4 @@
+* text=auto
+tests/fixtures/** text eol=lf
+tests/**/__snapshots__/** text eol=lf
+tests/__snapshots__/** text eol=lf

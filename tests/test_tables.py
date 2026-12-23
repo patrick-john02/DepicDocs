@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from depicdoc.tables import (
+from depicdocs.tables import (
     parse_html_table,
     parse_markdown_table,
 )

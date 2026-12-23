@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from depicdoc.pipeline import DepicPipeline
+from depicdocs.pipeline import DepicPipeline
 
 
 def test_pipeline_synchronous_processing():

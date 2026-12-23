@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from depicdoc.transforms import linearize_document
+from depicdocs.transforms import linearize_document
 
 
 def test_linearize_document_with_markdown_table():

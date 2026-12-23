@@ -3,16 +3,16 @@ from __future__ import annotations
 import pytest
 from langchain_core.documents import Document
 
-from depicdoc.integrations.langchain import (
+from depicdocs.integrations.langchain import (
     chunk_to_langchain_document,
     to_langchain_documents,
 )
-from depicdoc.integrations.llama_index import (
+from depicdocs.integrations.llama_index import (
     chunk_to_llama_node,
     to_llama_index_nodes,
 )
-from depicdoc.models import ProcessedChunk
-from depicdoc.pipeline import DepicPipeline
+from depicdocs.models import ProcessedChunk
+from depicdocs.pipeline import DepicPipeline
 
 
 def test_chunk_to_langchain_document():

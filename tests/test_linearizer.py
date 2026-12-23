@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from depicdoc.models import TableData
-from depicdoc.tables.html_parser import parse_html_table
-from depicdoc.tables.linearizer import TableLinearizer, linearize_table
-from depicdoc.tables.markdown_parser import parse_markdown_table
+from depicdocs.models import TableData
+from depicdocs.tables.html_parser import parse_html_table
+from depicdocs.tables.linearizer import TableLinearizer, linearize_table
+from depicdocs.tables.markdown_parser import parse_markdown_table
 
 
 def test_basic_table_linearization():

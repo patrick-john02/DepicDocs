@@ -1,13 +1,14 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "depicdocs"
-version = "0.1.0"
-description = "Table linearizer, flowchart detector, and VLM bridge for RAG. Turns complex document structures into high-density, embeddable chunks for Retrieval-Augmented Generation (RAG) ingestion pipelines."
+version = "0.2.0.dev0"
+description = "Deterministic table normalization, linearization, and structure-aware chunking for RAG ingestion."
 readme = "README.md"
-license = { text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
     {name="John Patrick A. Dulin", email="patrickdulin02@gmail.com"}
@@ -20,46 +21,74 @@ classifiers=[
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Text Processing :: Markup :: Markdown",
+    "Typing :: Typed",
 ]
 
 dependencies = [
     "beautifulsoup4>=4.15.0",
-    "markdown-it-py[linkify]>=4.2.0",
+    "markdown-it-py>=4.2.0",
 ]
 
 [project.optional-dependencies]
-integrations = [
-    "langchain-core>=0.2.0",
-    "llama-index-core>=0.10.0",
-]
+langchain = ["langchain-core>=0.2.0"]
+llamaindex = ["llama-index-core>=0.10.0"]
+integrations = ["depicdocs[langchain,llamaindex]"]
 
+[dependency-groups]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "ruff>=0.4.0",
     "mypy>=1.10.0",
-    "langchain-core>=0.2.0",
+    "pytest-cov",
+    "hypothesis",
+    "syrupy",
+    "langchain-core",
+    "llama-index-core",
 ]
+# PyMuPDF4LLM is AGPL/commercial licensed and used only by integration tests.
+pdf = ["pymupdf4llm"]
 
 [project.scripts]
-depicdoc = "depicdoc.cli:main"
+depicdocs = "depicdocs.cli:main"
+depicdoc = "depicdocs.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/depicdoc"]
+packages = ["src/depicdocs", "src/depicdoc"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/samples", "/dist", "/.github"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP"]
 ignore=[]
 
 [tool.pytest.ini_options]
-testpaths = ["src/test", "tests"]
+testpaths = ["tests"]
 asyncio_mode = "auto"
+xfail_strict = true
+filterwarnings = ["error::DeprecationWarning:depicdocs.*"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = "src"
+packages = ["depicdocs"]
+
+[[tool.mypy.overrides]]
+module = ["llama_index.*", "pymupdf4llm"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["depicdocs"]
+branch = true

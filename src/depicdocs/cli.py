@@ -5,9 +5,9 @@ import json
 import sys
 from pathlib import Path
 
-from depicdoc.pipeline import DepicPipeline
-from depicdoc.segmenter.segmenter import segment_document
-from depicdoc.transforms import linearize_document
+from depicdocs.pipeline import DepicPipeline
+from depicdocs.segmenter.segmenter import segment_document
+from depicdocs.transforms import linearize_document
 
 if sys.platform == "win32":
     try:
@@ -84,7 +84,7 @@ def cmd_segment(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="depicdoc",
+        prog="depicdocs",
         description="DepicDocs: Table Linearizer and Document Segmenter for RAG",
     )
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
