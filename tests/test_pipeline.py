@@ -108,3 +108,22 @@ async def test_oversized_fence_is_one_text_chunk_in_both_modes():
         assert chunks[0].chunk_type == "text"
         assert chunks[0].content == chunks[0].raw_content == text
         assert chunks[0].metadata["oversized"] is True
+
+
+async def async_caption(_source):
+    return "Generated caption"
+
+
+class AsyncCaption:
+    async def __call__(self, source):
+        return await async_caption(source)
+
+
+@pytest.mark.parametrize("handler", [async_caption, AsyncCaption()])
+def test_sync_pipeline_warns_once_and_preserves_visual_fallbacks(handler):
+    document = "![Example](scan.png)\n\n```mermaid\ngraph TD\n```"
+    expected = DepicPipeline().process(document)
+    with pytest.warns(RuntimeWarning, match=r"vlm_handler is async; use aprocess\(\)") as caught:
+        actual = DepicPipeline(vlm_handler=handler).process(document)
+    assert len(caught) == 1
+    assert actual == expected

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import inspect
+import warnings
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING
 
@@ -88,6 +89,26 @@ class DepicPipeline:
 
         segments = self.segmenter.segment(text)
         results: list[ProcessedChunk] = []
+        handler = self.vlm_handler
+        handler_is_async = inspect.iscoroutinefunction(handler)
+        async_handler_skipped = False
+
+        def get_caption(source: str) -> str | None:
+            nonlocal async_handler_skipped
+            if handler is None:
+                return None
+            if handler_is_async:
+                async_handler_skipped = True
+                return None
+
+            caption = handler(source)
+            if isinstance(caption, str):
+                return caption
+            if inspect.iscoroutine(caption):
+                caption.close()
+            if inspect.isawaitable(caption):
+                async_handler_skipped = True
+            return None
 
         for seg in segments:
             heading_meta = {"heading_path": seg.metadata.get("heading_path", "")}
@@ -102,10 +123,9 @@ class DepicPipeline:
             elif seg.type == "diagram":
                 lang = seg.metadata.get("language", "code")
                 content = f"[Diagram ({lang})]:\n{seg.raw_text}"
-                if self.vlm_handler and not inspect.iscoroutinefunction(self.vlm_handler):
-                    caption = self.vlm_handler(seg.raw_text)
-                    if isinstance(caption, str):
-                        content = f"[Diagram ({lang})]: {caption}"
+                caption = get_caption(seg.raw_text)
+                if caption is not None:
+                    content = f"[Diagram ({lang})]: {caption}"
 
                 meta = {**heading_meta, **seg.metadata}
                 results.append(
@@ -121,10 +141,9 @@ class DepicPipeline:
                 alt = seg.metadata.get("alt", "")
                 src = seg.metadata.get("src", "")
                 content = f"[Image: {alt or 'Visual Asset'}] (Source: {src})"
-                if self.vlm_handler and not inspect.iscoroutinefunction(self.vlm_handler):
-                    caption = self.vlm_handler(src or seg.raw_text)
-                    if isinstance(caption, str):
-                        content = f"[Image: {alt}]: {caption}"
+                caption = get_caption(src or seg.raw_text)
+                if caption is not None:
+                    content = f"[Image: {alt}]: {caption}"
 
                 meta = {**heading_meta, **seg.metadata}
                 results.append(
@@ -139,6 +158,12 @@ class DepicPipeline:
             else:
                 results.extend(self._text_chunks(seg))
 
+        if async_handler_skipped:
+            warnings.warn(
+                "vlm_handler is async; use aprocess() to generate visual captions.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
         return [chunk for chunk in results if chunk.content.strip()]
 
     async def aprocess(self, text: str) -> list[ProcessedChunk]:
