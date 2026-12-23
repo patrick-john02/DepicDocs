@@ -1,0 +1,47 @@
+{
+  "chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Count]\nItem: Canvas | Count: 12\nItem: Linen | Count: 6",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item",
+          "Count"
+        ]
+      },
+      "raw_content": "| Item | Count |\n| --- | --- |\n| Canvas | 12 |\n| Linen | 6 |"
+    }
+  ],
+  "linearized": "[Columns: Item, Count]\nItem: Canvas | Count: 12\nItem: Linen | Count: 6",
+  "row_limited_chunks": [
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item, Count]\nItem: Canvas | Count: 12\nItem: Linen | Count: 6",
+      "metadata": {
+        "col_count": 2,
+        "heading_path": "",
+        "row_count": 2,
+        "table_columns": [
+          "Item",
+          "Count"
+        ]
+      },
+      "raw_content": "| Item | Count |\n| --- | --- |\n| Canvas | 12 |\n| Linen | 6 |"
+    }
+  ],
+  "segments": [
+    {
+      "end_line": 1,
+      "metadata": {
+        "element": "html_table",
+        "heading_path": ""
+      },
+      "raw_text": "<table><thead><tr><th>Item</th><th>Count</th></tr></thead><tbody><tr><th scope=\"row\">Canvas</th><td>12</td></tr><tr><th scope=\"row\">Linen</th><td>6</td></tr></tbody></table>",
+      "start_line": 1,
+      "type": "html_table"
+    }
+  ]
+}

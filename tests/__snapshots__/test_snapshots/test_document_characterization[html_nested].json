@@ -2,36 +2,60 @@
   "chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Outer, Column_2, Column_3]\nOuter: Iteminner | Column_2: Item | Column_3: inner\nOuter: Item\nOuter: inner",
+      "content": "[Columns: Outer]\nOuter: [nested table 1]",
       "metadata": {
-        "col_count": 3,
+        "col_count": 1,
         "heading_path": "",
-        "row_count": 3,
+        "row_count": 1,
         "table_columns": [
-          "Outer",
-          "Column_2",
-          "Column_3"
+          "Outer"
         ]
       },
-      "raw_content": "| Outer | Column_2 | Column_3 |\n| --- | --- | --- |\n| Iteminner | Item | inner |\n| Item |  |  |\n| inner |  |  |"
+      "raw_content": "| Outer |\n| --- |\n| [nested table 1] |"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: inner",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ],
+        "table_nesting_depth": 1
+      },
+      "raw_content": "| Item |\n| --- |\n| inner |"
     }
   ],
-  "linearized": "[Columns: Outer, Column_2, Column_3]\nOuter: Iteminner | Column_2: Item | Column_3: inner\nOuter: Item\nOuter: inner",
+  "linearized": "[Columns: Outer]\nOuter: [nested table 1]\n\n[Columns: Item]\nItem: inner",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Outer, Column_2, Column_3]\nOuter: Iteminner | Column_2: Item | Column_3: inner\nOuter: Item\nOuter: inner",
+      "content": "[Columns: Outer]\nOuter: [nested table 1]",
       "metadata": {
-        "col_count": 3,
+        "col_count": 1,
         "heading_path": "",
-        "row_count": 3,
+        "row_count": 1,
         "table_columns": [
-          "Outer",
-          "Column_2",
-          "Column_3"
+          "Outer"
         ]
       },
-      "raw_content": "| Outer | Column_2 | Column_3 |\n| --- | --- | --- |\n| Iteminner | Item | inner |\n| Item |  |  |\n| inner |  |  |"
+      "raw_content": "| Outer |\n| --- |\n| [nested table 1] |"
+    },
+    {
+      "chunk_type": "table",
+      "content": "[Columns: Item]\nItem: inner",
+      "metadata": {
+        "col_count": 1,
+        "heading_path": "",
+        "row_count": 1,
+        "table_columns": [
+          "Item"
+        ],
+        "table_nesting_depth": 1
+      },
+      "raw_content": "| Item |\n| --- |\n| inner |"
     }
   ],
   "segments": [

@@ -2,7 +2,7 @@
   "chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: 3",
+      "content": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: West | Units: 3",
       "metadata": {
         "col_count": 2,
         "heading_path": "",
@@ -12,14 +12,14 @@
           "Units"
         ]
       },
-      "raw_content": "| Region | Units |\n| --- | --- |\n| West | 2 |\n| 3 |  |"
+      "raw_content": "| Region | Units |\n| --- | --- |\n| West | 2 |\n| West | 3 |"
     }
   ],
-  "linearized": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: 3",
+  "linearized": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: West | Units: 3",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: 3",
+      "content": "[Columns: Region, Units]\nRegion: West | Units: 2\nRegion: West | Units: 3",
       "metadata": {
         "col_count": 2,
         "heading_path": "",
@@ -29,7 +29,7 @@
           "Units"
         ]
       },
-      "raw_content": "| Region | Units |\n| --- | --- |\n| West | 2 |\n| 3 |  |"
+      "raw_content": "| Region | Units |\n| --- | --- |\n| West | 2 |\n| West | 3 |"
     }
   ],
   "segments": [

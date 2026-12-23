@@ -185,3 +185,26 @@ uv run --locked --all-extras --group pdf pytest
 ## 📄 License
 
 MIT License. Copyright (c) 2026 John Patrick A. Dulin.
+
+## Table IR and serializers (provisional)
+
+Use `table_from_markdown` or `table_from_html` to inspect a source table's cells, header
+paths, and expanded grid. The HTML frontend exposes merged cells, row headers,
+nested tables, and repairs. Markdown returns the first table. The existing
+`parse_markdown_table` facade retains its behavior for inputs containing several tables.
+
+```python
+from depicdocs import get_serializer, table_from_html
+
+table = table_from_html("<table><tr><th>Item</th></tr><tr><td>Canvas</td></tr></table>")
+if table is not None:
+    display = get_serializer("html").serialize(table)
+```
+
+Built-in serializers include `kv_row`, `markdown`, `html`, `triplet`, and `column_major`.
+Triplets express data cells as `row key, column label = value`. Column-major output groups
+those pairs by column. Select alternate search and display serializers with
+`TableFormatter(table_format=..., display_format=...)`. Its HTML display output uses the
+normalized flat table. Serialize the source IR directly to render spans.
+
+These APIs are provisional until 1.0.

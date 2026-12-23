@@ -103,5 +103,5 @@ source = ["depicdocs"]
 branch = true
 
 [tool.coverage.report]
-# Pre-fix baseline on Windows/Python 3.12 was 69.60% with PDF tests enabled.
-fail_under = 69
+# M1a baseline with the PDF integration test and CI property profile enabled.
+fail_under = 85
