@@ -99,6 +99,7 @@ class Table:
             headers=[self.column_label(col) for col in range(self.n_cols)],
             rows=self.flat_data_rows(),
             raw_str=self.source_text,
+            repairs=self.repairs,
         )
 
     @classmethod

@@ -2,34 +2,34 @@
   "chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Item, Value]\nItem: Alpha | Value: 1",
+      "content": "[Columns: Item, Value]\nItem: Total\nItem: Alpha | Value: 1",
       "metadata": {
         "col_count": 2,
         "heading_path": "",
-        "row_count": 1,
+        "row_count": 2,
         "table_columns": [
           "Item",
           "Value"
         ]
       },
-      "raw_content": "| Item | Value |\n| --- | --- |\n| Alpha | 1 |"
+      "raw_content": "| Item | Value |\n| --- | --- |\n| Total |  |\n| Alpha | 1 |"
     }
   ],
-  "linearized": "[Columns: Item, Value]\nItem: Alpha | Value: 1",
+  "linearized": "[Columns: Item, Value]\nItem: Total\nItem: Alpha | Value: 1",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Item, Value]\nItem: Alpha | Value: 1",
+      "content": "[Columns: Item, Value]\nItem: Total\nItem: Alpha | Value: 1",
       "metadata": {
         "col_count": 2,
         "heading_path": "",
-        "row_count": 1,
+        "row_count": 2,
         "table_columns": [
           "Item",
           "Value"
         ]
       },
-      "raw_content": "| Item | Value |\n| --- | --- |\n| Alpha | 1 |"
+      "raw_content": "| Item | Value |\n| --- | --- |\n| Total |  |\n| Alpha | 1 |"
     }
   ],
   "segments": [

@@ -151,18 +151,45 @@ depicdocs segment input.md
 
 ## 🛠️ Features
 
-* **Table Parsing:** Supports GitHub Flavored Markdown and HTML `<table>` elements. Merged-cell support is planned.
-* **Header Healing:** Uses heuristics to combine some parser-generated header rows.
+* **Table Parsing:** Supports GitHub Flavored Markdown and HTML `<table>` elements, including merged HTML cells.
+* **Header Healing:** Merges a bold sub-header row into the headers above it.
 * **Ghost Column Pruning:** Removes empty filler columns (`Column_3`, `Column_4`) produced by PDF extractors.
-* **Sparse Shifted Grid Alignment:** Aligns shifted and fragmented rows into clean tabular structures.
+* **Repair Profiles:** Keeps parsed values in their source columns by default and logs structural repairs.
+* **Sparse Shifted Grid Alignment (opt-in):** Guesses the layout of shifted PDF tables with `repair_profile="aggressive"`. It can drop or relabel values.
 * **Structure Preservation:** Keeps tables, diagrams, and code blocks intact at character chunk boundaries. Tables can optionally be split by row with headers repeated in each chunk.
 * **Heading Hierarchy Breadcrumbs:** Tracks document tree (`# Section > ## Subsection`) and attaches context to every chunk.
 
 ---
 
+## 🔧 Repair Profiles
+
+PDF extractors often produce tables with empty columns, generic headers, or shifted cells.
+`repair_profile` controls how much DepicDocs changes them.
+
+| Profile | What it does |
+| --- | --- |
+| `off` | Pads short rows, cleans header markup, and names blank headers. |
+| `conservative` (default) | Also drops empty rows and empty generic columns, and merges a bold sub-header row. |
+| `aggressive` | Also guesses header rows, realigns sparse grids, and drops fragment rows. It can lose or relabel data. |
+
+```python
+pipeline = DepicPipeline(repair_profile="conservative")
+for chunk in pipeline.process(markdown_text):
+    for repair in chunk.metadata.get("table_repairs", []):
+        print(repair["kind"], repair["location"], repair["before"], repair["after"])
+```
+
+When a table is split by rows, every chunk has `table_repair_count` and the first chunk has
+`table_repairs`. `linearize_document` returns only text, so use `DepicPipeline` to inspect repairs.
+
+Markdown parsing follows GFM, which discards cells beyond the header width. The repair log does
+not record those cells yet.
+
+---
+
 ## 🗺️ Roadmap & Upcoming Features
 
-* [ ] **Table Fidelity:** Preserve merged cells and multi-level headers, record repair decisions, and benchmark table normalization and retrieval quality.
+* [ ] **Table Fidelity:** Extend multi-level header support and benchmark table normalization and retrieval quality.
 * [ ] **LaTeX & Mathematical Formula Normalizer:**
   * Natural language linearization for complex math formulas (`$$...$$` and MathML) to improve semantic vector matching on STEM papers.
 * [ ] **Graph-Ready Hierarchical Linking:**

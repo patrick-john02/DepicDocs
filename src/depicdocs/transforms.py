@@ -6,6 +6,7 @@ from depicdocs.segmenter.segmenter import DocumentSegmenter
 from depicdocs.tables.html_parser import _iter_html_table_data
 from depicdocs.tables.linearizer import linearize_table
 from depicdocs.tables.markdown_parser import parse_markdown_table
+from depicdocs.tables.normalize.profiles import RepairProfile, check_profile
 
 
 def linearize_document(
@@ -15,7 +16,11 @@ def linearize_document(
     kv_separator: str = ": ",
     row_separator: str = "\n",
     skip_empty_cells: bool = True,
+    *,
+    repair_profile: RepairProfile = "conservative",
 ) -> str:
+    """Linearize tables in place. Use ``DepicPipeline`` to inspect the repairs applied."""
+    check_profile(repair_profile)
     if not text or not text.strip():
         return ""
 
@@ -27,7 +32,7 @@ def linearize_document(
     for seg in segments:
         if seg.type == "table":
             try:
-                table_data = parse_markdown_table(seg.raw_text)
+                table_data = parse_markdown_table(seg.raw_text, repair_profile=repair_profile)
             except TableTooLarge:
                 table_data = None
             if table_data and table_data.rows:
@@ -58,7 +63,7 @@ def linearize_document(
                         skip_empty_cells=skip_empty_cells,
                         include_header_summary=include_header_summary,
                     )
-                    for data, _ in _iter_html_table_data(html)
+                    for data, _ in _iter_html_table_data(html, repair_profile)
                 ]
                 if html is not None
                 else []

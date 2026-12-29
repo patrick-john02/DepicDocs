@@ -2,7 +2,7 @@
   "chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Crop, Soil pH (5.7), 6.8]\nCrop: Corn | Soil pH (5.7): 83 | 6.8: 100\nCrop: Wheat | Soil pH (5.7): 89 | 6.8: 100",
+      "content": "[Columns: Crop, Soil pH (5.7), Soil pH (6.8)]\nCrop: Corn | Soil pH (5.7): 83 | Soil pH (6.8): 100\nCrop: Wheat | Soil pH (5.7): 89 | Soil pH (6.8): 100",
       "metadata": {
         "col_count": 3,
         "heading_path": "",
@@ -10,17 +10,42 @@
         "table_columns": [
           "Crop",
           "Soil pH (5.7)",
-          "6.8"
+          "Soil pH (6.8)"
+        ],
+        "table_repair_count": 2,
+        "table_repairs": [
+          {
+            "after": "Crop | Soil pH (5.7) | Soil pH (6.8)",
+            "before": "**Crop** | **5.7** | **6.8**",
+            "detail": "",
+            "kind": "header_row_merged",
+            "location": [
+              1,
+              0
+            ],
+            "stage": "normalize:conservative"
+          },
+          {
+            "after": "Soil pH (6.8)",
+            "before": "Column_3",
+            "detail": "",
+            "kind": "header_parent_carried",
+            "location": [
+              0,
+              2
+            ],
+            "stage": "normalize:conservative"
+          }
         ]
       },
-      "raw_content": "| Crop | Soil pH (5.7) | 6.8 |\n| --- | --- | --- |\n| Corn | 83 | 100 |\n| Wheat | 89 | 100 |"
+      "raw_content": "| Crop | Soil pH (5.7) | Soil pH (6.8) |\n| --- | --- | --- |\n| Corn | 83 | 100 |\n| Wheat | 89 | 100 |"
     }
   ],
-  "linearized": "[Columns: Crop, Soil pH (5.7), 6.8]\nCrop: Corn | Soil pH (5.7): 83 | 6.8: 100\nCrop: Wheat | Soil pH (5.7): 89 | 6.8: 100",
+  "linearized": "[Columns: Crop, Soil pH (5.7), Soil pH (6.8)]\nCrop: Corn | Soil pH (5.7): 83 | Soil pH (6.8): 100\nCrop: Wheat | Soil pH (5.7): 89 | Soil pH (6.8): 100",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Crop, Soil pH (5.7), 6.8]\nCrop: Corn | Soil pH (5.7): 83 | 6.8: 100\nCrop: Wheat | Soil pH (5.7): 89 | 6.8: 100",
+      "content": "[Columns: Crop, Soil pH (5.7), Soil pH (6.8)]\nCrop: Corn | Soil pH (5.7): 83 | Soil pH (6.8): 100\nCrop: Wheat | Soil pH (5.7): 89 | Soil pH (6.8): 100",
       "metadata": {
         "col_count": 3,
         "heading_path": "",
@@ -28,10 +53,35 @@
         "table_columns": [
           "Crop",
           "Soil pH (5.7)",
-          "6.8"
+          "Soil pH (6.8)"
+        ],
+        "table_repair_count": 2,
+        "table_repairs": [
+          {
+            "after": "Crop | Soil pH (5.7) | Soil pH (6.8)",
+            "before": "**Crop** | **5.7** | **6.8**",
+            "detail": "",
+            "kind": "header_row_merged",
+            "location": [
+              1,
+              0
+            ],
+            "stage": "normalize:conservative"
+          },
+          {
+            "after": "Soil pH (6.8)",
+            "before": "Column_3",
+            "detail": "",
+            "kind": "header_parent_carried",
+            "location": [
+              0,
+              2
+            ],
+            "stage": "normalize:conservative"
+          }
         ]
       },
-      "raw_content": "| Crop | Soil pH (5.7) | 6.8 |\n| --- | --- | --- |\n| Corn | 83 | 100 |\n| Wheat | 89 | 100 |"
+      "raw_content": "| Crop | Soil pH (5.7) | Soil pH (6.8) |\n| --- | --- | --- |\n| Corn | 83 | 100 |\n| Wheat | 89 | 100 |"
     }
   ],
   "segments": [

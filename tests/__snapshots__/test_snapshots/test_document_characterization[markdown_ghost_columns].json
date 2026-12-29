@@ -10,6 +10,20 @@
         "table_columns": [
           "Item",
           "Price"
+        ],
+        "table_repair_count": 1,
+        "table_repairs": [
+          {
+            "after": null,
+            "before": "Col3",
+            "detail": "empty",
+            "kind": "column_dropped",
+            "location": [
+              0,
+              2
+            ],
+            "stage": "normalize:conservative"
+          }
         ]
       },
       "raw_content": "| Item | Price |\n| --- | --- |\n| Hats | 3 |"
@@ -27,6 +41,20 @@
         "table_columns": [
           "Item",
           "Price"
+        ],
+        "table_repair_count": 1,
+        "table_repairs": [
+          {
+            "after": null,
+            "before": "Col3",
+            "detail": "empty",
+            "kind": "column_dropped",
+            "location": [
+              0,
+              2
+            ],
+            "stage": "normalize:conservative"
+          }
         ]
       },
       "raw_content": "| Item | Price |\n| --- | --- |\n| Hats | 3 |"

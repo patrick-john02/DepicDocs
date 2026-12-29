@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from depicdocs.models import DocumentSegment, ProcessedChunk
 from depicdocs.segmenter.segmenter import DocumentSegmenter
 from depicdocs.tables.formatter import TableFormatter
+from depicdocs.tables.normalize.profiles import RepairProfile
 
 if TYPE_CHECKING:
     from langchain_core.documents import Document
@@ -23,6 +24,8 @@ class DepicPipeline:
         include_header_summary: bool = True,
         diagram_languages: set[str] | None = None,
         vlm_handler: Callable[[str], str | Awaitable[str]] | None = None,
+        *,
+        repair_profile: RepairProfile = "conservative",
     ) -> None:
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
@@ -38,6 +41,7 @@ class DepicPipeline:
         self.table_formatter = TableFormatter(
             include_header_summary=include_header_summary,
             max_rows_per_chunk=max_table_rows_per_chunk,
+            repair_profile=repair_profile,
         )
 
     def _split_text_block(self, text: str) -> list[str]:
