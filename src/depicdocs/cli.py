@@ -9,6 +9,7 @@ from typing import cast
 
 from depicdocs.pipeline import DepicPipeline
 from depicdocs.segmenter.segmenter import segment_document
+from depicdocs.tables.normalize.profiles import REPAIR_PROFILES
 from depicdocs.transforms import linearize_document
 
 if sys.platform == "win32":
@@ -29,6 +30,7 @@ def cmd_linearize(args: argparse.Namespace) -> None:
     result = linearize_document(
         text,
         include_header_summary=not args.no_header_summary,
+        repair_profile=args.repair_profile,
     )
 
     if args.output:
@@ -52,6 +54,7 @@ def cmd_process(args: argparse.Namespace) -> None:
         chunk_overlap=args.chunk_overlap,
         max_table_rows_per_chunk=args.max_table_rows,
         include_header_summary=not args.no_header_summary,
+        repair_profile=args.repair_profile,
     )
     chunks = pipeline.process(text)
     data = [chunk.to_dict() for chunk in chunks]
@@ -130,6 +133,14 @@ def main() -> None:
         action="store_true",
         help="Exclude [Columns: ...] header summary",
     )
+
+    for table_parser in (p_lin, p_proc):
+        table_parser.add_argument(
+            "--repair-profile",
+            choices=REPAIR_PROFILES,
+            default="conservative",
+            help="Table repairs to apply (default: conservative)",
+        )
 
     p_seg = subparsers.add_parser("segment", help="Inspect and list detected document segments")
     p_seg.add_argument("input", help="Path to input Markdown/HTML file")

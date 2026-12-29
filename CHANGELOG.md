@@ -8,14 +8,26 @@
 
 - Provisional table IR, HTML and Markdown frontends, and a named serializer registry.
 - Alternate search and display serializers for `TableFormatter`.
+- Repair profiles: `off`, `conservative` (default), and `aggressive`. Select one with
+  `repair_profile=` or the CLI option `--repair-profile`.
+- `TableData.repairs`, and `table_repairs` and `table_repair_count` in chunk metadata, record
+  the rows, columns, headers and values that normalization changed.
 
 ### Changed
 
+- **Default table output changes.** The `conservative` profile no longer realigns sparse grids,
+  guesses that a plain row is a header, or drops short label rows. Badly shifted PDF tables keep
+  their generic `ColN` labels. Use `repair_profile="aggressive"` for the previous output.
 - Share the legacy table normalizer between the Markdown and HTML facades (C13).
 - `parse_html_table(...).raw_str` contains the exact stripped input HTML.
 
 ### Fixed
 
+- Keep the original headers and every parsed cell value in its own column (C6).
+- Keep `Total`, `Notes` and similar rows that have no other values (C7).
+- Carry a spanning parent header over the generic headers to its right when merging a bold
+  sub-header row (C8).
+- Keep underscores inside header names such as `user_id`.
 - Expand HTML spans and retain multi-row headers from `thead`. Emit nested tables as
   separate chunks with nesting depth and a parent reference (C4).
 - Preserve rows from every HTML body group and the footer in document order (C18).

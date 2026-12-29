@@ -11,6 +11,20 @@
           "Left",
           "Center",
           "Right"
+        ],
+        "table_repair_count": 1,
+        "table_repairs": [
+          {
+            "after": "1",
+            "before": "3",
+            "detail": "",
+            "kind": "span_truncated_overlap",
+            "location": [
+              2,
+              0
+            ],
+            "stage": "frontend:html"
+          }
         ]
       },
       "raw_content": "| Left | Center | Right |\n| --- | --- | --- |\n| A | B | C |\n| D | B | E |"
@@ -29,6 +43,20 @@
           "Left",
           "Center",
           "Right"
+        ],
+        "table_repair_count": 1,
+        "table_repairs": [
+          {
+            "after": "1",
+            "before": "3",
+            "detail": "",
+            "kind": "span_truncated_overlap",
+            "location": [
+              2,
+              0
+            ],
+            "stage": "frontend:html"
+          }
         ]
       },
       "raw_content": "| Left | Center | Right |\n| --- | --- | --- |\n| A | B | C |\n| D | B | E |"
