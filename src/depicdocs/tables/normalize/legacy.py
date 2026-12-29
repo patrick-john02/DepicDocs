@@ -18,6 +18,14 @@ def _is_numeric(text: str) -> bool:
     return bool(re.match(r"^[\$€£]?\d+(\.\d+)?%?$", clean))
 
 
+def _is_bold_row(row: list[str]) -> bool:
+    non_empty = [c for c in row if c.strip()]
+    return len(non_empty) >= 2 and all(
+        (c.startswith("**") and c.endswith("**")) or (c.startswith("__") and c.endswith("__"))
+        for c in non_empty
+    )
+
+
 # Universal sub-header detection for multi-level tables
 def _is_sub_header_row(
     row: list[str],
@@ -28,12 +36,7 @@ def _is_sub_header_row(
     if len(non_empty) < 2:
         return False
 
-    bold_count = sum(
-        1
-        for c in non_empty
-        if (c.startswith("**") and c.endswith("**")) or (c.startswith("__") and c.endswith("__"))
-    )
-    if bold_count == len(non_empty):
+    if _is_bold_row(row):
         return True
 
     generic_header_count = sum(1 for h in headers if _is_generic_header(h))
@@ -119,67 +122,3 @@ def _try_align_sparse_shifted_grid(
             aligned_rows.append(items[:target_count])
 
     return aligned_headers, aligned_rows
-
-
-def legacy_normalize(
-    headers: list[str], rows: list[list[str]], *, filter_fragments: bool
-) -> tuple[list[str], list[list[str]]]:
-    sparse_result = _try_align_sparse_shifted_grid(headers, rows, filter_fragments=filter_fragments)
-    if sparse_result is not None:
-        return sparse_result
-
-    max_cols = max(len(headers), max((len(r) for r in rows), default=0))
-    padded_headers = headers + [""] * (max_cols - len(headers))
-    padded_rows = [r + [""] * (max_cols - len(r)) for r in rows]
-
-    # Multi-header merging heuristic
-    if padded_rows and _is_sub_header_row(padded_rows[0], padded_headers, padded_rows[1:]):
-        sub_headers = padded_rows.pop(0)
-        merged_headers: list[str] = []
-        for top, sub in zip(padded_headers, sub_headers):
-            top_clean = _clean_header_label(top)
-            sub_clean = _clean_header_label(sub)
-
-            if _is_generic_header(top) and sub_clean:
-                merged_headers.append(sub_clean)
-            elif top_clean and not sub_clean:
-                merged_headers.append(top_clean)
-            elif top_clean and sub_clean:
-                if top_clean.lower() == sub_clean.lower():
-                    merged_headers.append(top_clean)
-                else:
-                    merged_headers.append(f"{top_clean} ({sub_clean})")
-            else:
-                merged_headers.append("")
-        padded_headers = merged_headers
-
-    # Filter out multi-line header fragment artifacts
-    clean_rows: list[list[str]] = []
-    for r in padded_rows:
-        if not filter_fragments or not _is_fragment_row(r):
-            clean_rows.append(r)
-
-    # Ghost column pruning: Drop columns that are completely empty
-    active_indices: list[int] = []
-    for col_idx in range(max_cols):
-        h_val = padded_headers[col_idx] if col_idx < len(padded_headers) else ""
-        has_data = any(r[col_idx].strip() for r in clean_rows if col_idx < len(r))
-        if not _is_generic_header(h_val) or has_data:
-            active_indices.append(col_idx)
-
-    final_headers: list[str] = []
-    for idx in active_indices:
-        h_text = padded_headers[idx] if idx < len(padded_headers) else ""
-        clean_h = _clean_header_label(h_text)
-        if not clean_h:
-            final_headers.append(f"Column_{len(final_headers) + 1}")
-        else:
-            final_headers.append(clean_h)
-
-    final_rows: list[list[str]] = []
-    for r in clean_rows:
-        row_data = [r[idx].strip() if idx < len(r) else "" for idx in active_indices]
-        if any(row_data):
-            final_rows.append(row_data)
-
-    return final_headers, final_rows

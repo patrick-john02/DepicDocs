@@ -17,6 +17,8 @@ DEFAULT_EXCLUDED_EMBED_KEYS = (
     "sub_chunk_index",
     "parse_status",
     "oversized",
+    "table_repairs",
+    "table_repair_count",
 )
 
 

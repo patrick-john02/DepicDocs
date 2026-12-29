@@ -9,6 +9,20 @@
         "row_count": 1,
         "table_columns": [
           "Outer"
+        ],
+        "table_repair_count": 1,
+        "table_repairs": [
+          {
+            "after": "[nested table 1]",
+            "before": "",
+            "detail": "",
+            "kind": "nested_table_extracted",
+            "location": [
+              1,
+              0
+            ],
+            "stage": "frontend:html"
+          }
         ]
       },
       "raw_content": "| Outer |\n| --- |\n| [nested table 1] |"
@@ -39,6 +53,20 @@
         "row_count": 1,
         "table_columns": [
           "Outer"
+        ],
+        "table_repair_count": 1,
+        "table_repairs": [
+          {
+            "after": "[nested table 1]",
+            "before": "",
+            "detail": "",
+            "kind": "nested_table_extracted",
+            "location": [
+              1,
+              0
+            ],
+            "stage": "frontend:html"
+          }
         ]
       },
       "raw_content": "| Outer |\n| --- |\n| [nested table 1] |"

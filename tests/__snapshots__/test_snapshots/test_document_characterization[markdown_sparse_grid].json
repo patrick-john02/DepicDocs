@@ -2,42 +2,104 @@
   "chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Relative Yield, 4.7, 5.0, 5.7, 6.8, 7.5]\nRelative Yield: Corn | 4.7: 34 | 5.0: 73 | 5.7: 83 | 6.8: 100 | 7.5: 85\nRelative Yield: Wheat | 4.7: 68 | 5.0: 78 | 5.7: 89 | 6.8: 100 | 7.5: 99",
+      "content": "[Columns: Soil pH, Crop, Col3, Col4, Col5, Col6, Col9, Col10, Col11, Col12, Col13, Col14]\nSoil pH: Relative Yield | Col9: 4.7 | Col10: 5.0 | Col11: 5.7 | Col12: 6.8 | Col13: 7.5\nCol9: 34 | Col10: 73 | Col11: 83 | Col12: 100 | Col13: 85 | Col14: Corn\nSoil pH: 68 | Crop: 78 | Col3: 89 | Col4: 100 | Col5: 99 | Col6: Wheat",
       "metadata": {
-        "col_count": 6,
+        "col_count": 12,
         "heading_path": "",
-        "row_count": 2,
+        "row_count": 3,
         "table_columns": [
-          "Relative Yield",
-          "4.7",
-          "5.0",
-          "5.7",
-          "6.8",
-          "7.5"
+          "Soil pH",
+          "Crop",
+          "Col3",
+          "Col4",
+          "Col5",
+          "Col6",
+          "Col9",
+          "Col10",
+          "Col11",
+          "Col12",
+          "Col13",
+          "Col14"
+        ],
+        "table_repair_count": 2,
+        "table_repairs": [
+          {
+            "after": null,
+            "before": "Col7",
+            "detail": "empty",
+            "kind": "column_dropped",
+            "location": [
+              0,
+              6
+            ],
+            "stage": "normalize:conservative"
+          },
+          {
+            "after": null,
+            "before": "Col8",
+            "detail": "empty",
+            "kind": "column_dropped",
+            "location": [
+              0,
+              7
+            ],
+            "stage": "normalize:conservative"
+          }
         ]
       },
-      "raw_content": "| Relative Yield | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |\n| --- | --- | --- | --- | --- | --- |\n| Corn | 34 | 73 | 83 | 100 | 85 |\n| Wheat | 68 | 78 | 89 | 100 | 99 |"
+      "raw_content": "| Soil pH | Crop | Col3 | Col4 | Col5 | Col6 | Col9 | Col10 | Col11 | Col12 | Col13 | Col14 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Relative Yield |  |  |  |  |  | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |  |\n|  |  |  |  |  |  | 34 | 73 | 83 | 100 | 85 | Corn |\n| 68 | 78 | 89 | 100 | 99 | Wheat |  |  |  |  |  |  |"
     }
   ],
-  "linearized": "[Columns: Relative Yield, 4.7, 5.0, 5.7, 6.8, 7.5]\nRelative Yield: Corn | 4.7: 34 | 5.0: 73 | 5.7: 83 | 6.8: 100 | 7.5: 85\nRelative Yield: Wheat | 4.7: 68 | 5.0: 78 | 5.7: 89 | 6.8: 100 | 7.5: 99",
+  "linearized": "[Columns: Soil pH, Crop, Col3, Col4, Col5, Col6, Col9, Col10, Col11, Col12, Col13, Col14]\nSoil pH: Relative Yield | Col9: 4.7 | Col10: 5.0 | Col11: 5.7 | Col12: 6.8 | Col13: 7.5\nCol9: 34 | Col10: 73 | Col11: 83 | Col12: 100 | Col13: 85 | Col14: Corn\nSoil pH: 68 | Crop: 78 | Col3: 89 | Col4: 100 | Col5: 99 | Col6: Wheat",
   "row_limited_chunks": [
     {
       "chunk_type": "table",
-      "content": "[Columns: Relative Yield, 4.7, 5.0, 5.7, 6.8, 7.5]\nRelative Yield: Corn | 4.7: 34 | 5.0: 73 | 5.7: 83 | 6.8: 100 | 7.5: 85\nRelative Yield: Wheat | 4.7: 68 | 5.0: 78 | 5.7: 89 | 6.8: 100 | 7.5: 99",
+      "content": "[Columns: Soil pH, Crop, Col3, Col4, Col5, Col6, Col9, Col10, Col11, Col12, Col13, Col14]\nSoil pH: Relative Yield | Col9: 4.7 | Col10: 5.0 | Col11: 5.7 | Col12: 6.8 | Col13: 7.5\nCol9: 34 | Col10: 73 | Col11: 83 | Col12: 100 | Col13: 85 | Col14: Corn\nSoil pH: 68 | Crop: 78 | Col3: 89 | Col4: 100 | Col5: 99 | Col6: Wheat",
       "metadata": {
-        "col_count": 6,
+        "col_count": 12,
         "heading_path": "",
-        "row_count": 2,
+        "row_count": 3,
         "table_columns": [
-          "Relative Yield",
-          "4.7",
-          "5.0",
-          "5.7",
-          "6.8",
-          "7.5"
+          "Soil pH",
+          "Crop",
+          "Col3",
+          "Col4",
+          "Col5",
+          "Col6",
+          "Col9",
+          "Col10",
+          "Col11",
+          "Col12",
+          "Col13",
+          "Col14"
+        ],
+        "table_repair_count": 2,
+        "table_repairs": [
+          {
+            "after": null,
+            "before": "Col7",
+            "detail": "empty",
+            "kind": "column_dropped",
+            "location": [
+              0,
+              6
+            ],
+            "stage": "normalize:conservative"
+          },
+          {
+            "after": null,
+            "before": "Col8",
+            "detail": "empty",
+            "kind": "column_dropped",
+            "location": [
+              0,
+              7
+            ],
+            "stage": "normalize:conservative"
+          }
         ]
       },
-      "raw_content": "| Relative Yield | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |\n| --- | --- | --- | --- | --- | --- |\n| Corn | 34 | 73 | 83 | 100 | 85 |\n| Wheat | 68 | 78 | 89 | 100 | 99 |"
+      "raw_content": "| Soil pH | Crop | Col3 | Col4 | Col5 | Col6 | Col9 | Col10 | Col11 | Col12 | Col13 | Col14 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Relative Yield |  |  |  |  |  | 4.7 | 5.0 | 5.7 | 6.8 | 7.5 |  |\n|  |  |  |  |  |  | 34 | 73 | 83 | 100 | 85 | Corn |\n| 68 | 78 | 89 | 100 | 99 | Wheat |  |  |  |  |  |  |"
     }
   ],
   "segments": [

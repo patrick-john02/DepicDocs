@@ -7,6 +7,8 @@ if TYPE_CHECKING:
     from langchain_core.documents import Document
     from llama_index.core.schema import TextNode
 
+    from depicdocs.ir.repair import Repair
+
 ChunkType = Literal["text", "table", "image", "diagram"]
 
 
@@ -41,6 +43,7 @@ class TableData:
     headers: list[str]
     rows: list[list[str]]
     raw_str: str
+    repairs: tuple[Repair, ...] = field(default=(), compare=False)
 
     @property
     def col_count(self) -> int:

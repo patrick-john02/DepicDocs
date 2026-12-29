@@ -8,6 +8,7 @@ from depicdocs.ir import Table, TableTooLarge
 from depicdocs.models import ProcessedChunk, TableData
 from depicdocs.tables.html_parser import _iter_html_table_data, parse_html_table
 from depicdocs.tables.markdown_parser import parse_markdown_table
+from depicdocs.tables.normalize.profiles import RepairProfile, check_profile
 from depicdocs.tables.serialize import _KV_ROW, _MARKDOWN, _markdown_from_data, get_serializer
 
 
@@ -16,6 +17,9 @@ class TableFormatter:
 
     The HTML display format renders the normalized flat table in M1a.
     Use the HTML serializer directly on the source IR to render original spans.
+
+    Chunks of a changed table carry ``table_repair_count``. The first chunk also carries
+    the records themselves in ``table_repairs``.
     """
 
     def __init__(
@@ -25,7 +29,10 @@ class TableFormatter:
         *,
         table_format: str = "kv_row",
         display_format: str = "markdown",
+        repair_profile: RepairProfile = "conservative",
     ) -> None:
+        check_profile(repair_profile)
+        self.repair_profile = repair_profile
         self.include_header_summary = include_header_summary
         self.max_rows_per_chunk = max_rows_per_chunk
         self._search_serializer = get_serializer(table_format)
@@ -36,8 +43,8 @@ class TableFormatter:
         if not stripped:
             return None
         if "<table" in stripped.lower():
-            return parse_html_table(stripped)
-        return parse_markdown_table(stripped)
+            return parse_html_table(stripped, repair_profile=self.repair_profile)
+        return parse_markdown_table(stripped, repair_profile=self.repair_profile)
 
     def to_markdown(self, table: TableData) -> str:
         return _markdown_from_data(table)
@@ -50,7 +57,7 @@ class TableFormatter:
         ):
             html = table_from_html(table_str)
             if html is not None:
-                yield from _iter_html_table_data(html)
+                yield from _iter_html_table_data(html, self.repair_profile)
         else:
             result = parse(table_str)
             if result is not None and result.rows:
@@ -97,9 +104,13 @@ class TableFormatter:
         }
         if depth:
             base_meta["table_nesting_depth"] = depth
+        repair_log: dict[str, Any] = {}
+        if data.repairs:
+            base_meta["table_repair_count"] = len(data.repairs)
+            repair_log["table_repairs"] = [repair.to_dict() for repair in data.repairs]
         limit = self.max_rows_per_chunk
         if not limit or data.row_count <= limit:
-            return [self._render_chunk(table, data, None, base_meta)]
+            return [self._render_chunk(table, data, None, {**base_meta, **repair_log})]
         chunks: list[ProcessedChunk] = []
         for start in range(0, data.row_count, limit):
             rows = slice(start, start + limit)
@@ -108,6 +119,8 @@ class TableFormatter:
                 "sub_chunk_index": len(chunks),
                 "row_count": len(range(data.row_count)[rows]),
             }
+            if not chunks:
+                chunk_meta.update(repair_log)
             chunks.append(self._render_chunk(table, data, rows, chunk_meta))
         return chunks
 
@@ -139,8 +152,11 @@ def format_table_chunks(
     metadata: dict[str, Any] | None = None,
     include_header_summary: bool = True,
     max_rows_per_chunk: int | None = None,
+    *,
+    repair_profile: RepairProfile = "conservative",
 ) -> list[ProcessedChunk]:
     return TableFormatter(
         include_header_summary=include_header_summary,
         max_rows_per_chunk=max_rows_per_chunk,
+        repair_profile=repair_profile,
     ).format_chunk(table_str, metadata=metadata)

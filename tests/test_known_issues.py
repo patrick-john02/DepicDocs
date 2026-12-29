@@ -3,7 +3,9 @@ import pytest
 from depicdocs import DepicPipeline, parse_html_table, parse_markdown_table, segment_document
 
 
-@pytest.mark.xfail(reason="C8: Shifted-grid header attribution, M1", raises=AssertionError)
+@pytest.mark.xfail(
+    reason="C8: Shifted-grid header attribution, aggressive profile, M2", raises=AssertionError
+)
 def test_markdown_sparse_shifted_grid_healing():
     md = (
         "| Soil pH | Crop | Col3 | Col4 | Col5 | Col6 | Col7 |"
@@ -18,7 +20,7 @@ def test_markdown_sparse_shifted_grid_healing():
         "| Alfalfa | 2 | 9 | 42 | 100 | 100 | | | | | | | | |\n"
         "| Timothy (grass) | 31 | 47 | 66 | 100 | 95 | | | | | | | | |\n"
     )
-    table = parse_markdown_table(md)
+    table = parse_markdown_table(md, repair_profile="aggressive")
     assert table is not None
     assert table.headers[0] == "Crop"
     assert all(
@@ -28,7 +30,6 @@ def test_markdown_sparse_shifted_grid_healing():
     assert table.rows[0][0] == "Corn"
 
 
-@pytest.mark.xfail(reason="C8: Multi-level header attribution, M1", raises=AssertionError)
 def test_markdown_multi_header_healing():
     md = """
 | Column_1 | **Soil pH** | Column_3 |
@@ -42,14 +43,12 @@ def test_markdown_multi_header_healing():
     assert "Soil pH" in table.headers[2] and "6.8" in table.headers[2]
 
 
-@pytest.mark.xfail(reason="C7: Legitimate Total rows are filtered, M1", raises=AssertionError)
 def test_total_row_is_data():
     table = parse_markdown_table("| Item | Value |\n|---|---|\n| Total | |\n| A | 1 |")
     assert table is not None
     assert ["Total", ""] in table.rows
 
 
-@pytest.mark.xfail(reason="C6: Sparse repair compacts interior blanks, M1", raises=AssertionError)
 def test_sparse_grid_preserves_column_positions():
     table = parse_markdown_table(
         "| Item | Quantity | Cost | Col4 | Col5 | Col6 | Col7 |\n"
@@ -59,7 +58,6 @@ def test_sparse_grid_preserves_column_positions():
         "| Gamma | 3 | 7 | | | | |"
     )
     assert table is not None
-    # The generic columns collapse in today's sparse alignment heuristic.
     assert table.headers == ["Item", "Quantity", "Cost"]
     assert table.rows[0] == ["Alpha", "", "9"]
 
@@ -84,3 +82,12 @@ def test_segmenter_recognizes_quoted_table():
 def test_chunk_size_applies_to_long_paragraph():
     chunks = DepicPipeline(chunk_size=1000).process("x" * 3000)
     assert chunks and all(len(chunk.content) <= 1000 for chunk in chunks)
+
+
+@pytest.mark.xfail(
+    reason="C19: GFM parsing drops cells beyond the header, M1c", raises=AssertionError
+)
+def test_markdown_cells_beyond_the_header_are_kept():
+    table = parse_markdown_table("| A | B |\n|---|---|\n| 1 | 2 | 3 |")
+    assert table is not None
+    assert "3" in table.rows[0]

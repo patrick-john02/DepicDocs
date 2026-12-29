@@ -4,11 +4,13 @@ from markdown_it import MarkdownIt
 
 from depicdocs.frontends.markdown import _legacy_markdown_rows
 from depicdocs.models import TableData
-from depicdocs.tables.normalize.legacy import legacy_normalize
+from depicdocs.tables.normalize.profiles import RepairProfile, check_profile, normalize_grid
 
 
 class MarkdownTableParser:
-    def __init__(self) -> None:
+    def __init__(self, *, repair_profile: RepairProfile = "conservative") -> None:
+        check_profile(repair_profile)
+        self.repair_profile = repair_profile
         self._md: MarkdownIt | None = None
 
     @property
@@ -30,9 +32,13 @@ class MarkdownTableParser:
             if self._md is None
             else _legacy_markdown_rows(source, self._md)
         )
-        headers, rows = legacy_normalize(*extracted, filter_fragments=True)
-        return TableData(headers, rows, source) if headers and rows else None
+        headers, rows, repairs = normalize_grid(
+            *extracted, profile=self.repair_profile, filter_fragments=True
+        )
+        return TableData(headers, rows, source, repairs) if headers and rows else None
 
 
-def parse_markdown_table(table_str: str) -> TableData | None:
-    return MarkdownTableParser().parse(table_str)
+def parse_markdown_table(
+    table_str: str, *, repair_profile: RepairProfile = "conservative"
+) -> TableData | None:
+    return MarkdownTableParser(repair_profile=repair_profile).parse(table_str)
