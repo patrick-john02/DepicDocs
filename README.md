@@ -32,7 +32,7 @@ The `integrations` extra installs both.
 Standard text chunkers treat all documents as continuous linear strings. When applied to real-world documents with tables, this causes major RAG failures:
 
 * ❌ **Tables are cut in half:** Splitting across arbitrary character counts severs rows from their headers.
-* ❌ **Embedding models fail on 2D grids:** Embeddings cannot correlate cell values to headers 10 lines above.
+* ❌ **Later chunks lose their meaning:** A row such as `| 2024 | 450 | 140 |` says little once its headers are in another chunk.
 * ❌ **Expensive & Slow LLM Table Summarization:** Relying on LLMs to summarize every table adds latency, cost, and hallucinations.
 
 DepicDocs segments documents and linearizes tables deterministically. These operations make no LLM calls.
@@ -48,6 +48,34 @@ DepicDocs segments documents and linearizes tables deterministically. These oper
 [ Search Payload ]     [ LLM Payload ]
 Key-Value Rows         Clean Markdown
 For Vector Embeddings   For Answering LLM
+```
+
+---
+
+## 📊 Benchmark
+
+Can search find the table row that answers a question, **and** does the returned chunk still
+include that row's column headers? Tested on 3,644 questions over 2,262 Wikipedia tables from
+[Open-WikiTable](https://github.com/sean0042/Open_WikiTable), with 1,000-character chunks.
+
+| Method | Keyword, top 1 | Keyword, top 5 | Embedding, top 1 | Embedding, top 5 | Index size |
+| --- | --- | --- | --- | --- | --- |
+| LangChain recursive splitter | 68.5% | 77.7% | 70.9% | 79.4% | 1.0x |
+| Chonkie `TableChunker` | 74.2% | 96.6% | **83.2%** | **99.4%** | 1.0x |
+| DepicDocs + LangChain recursive splitter | **77.6%** | **97.2%** | 68.4% | 98.2% | 1.7x |
+
+* **Compared with plain splitting:** when a table is too long for one chunk, DepicDocs returns the
+  row with its headers in the top 5 for 96% of questions, up from 53% (keyword) and 55% (embedding).
+* **Compared with a header-repeating chunker:** DepicDocs ranks the right row first more often with
+  keyword search, and less often with embedding search. The top 5 results are close.
+* **Cost:** repeating the header beside every value makes the index about 1.7 times larger.
+
+These tables are clean, so this does not measure repair of damaged PDF tables. Keyword search uses
+BM25 and embedding search uses `nomic-embed-text`. Measured at commit `a7a8637`. See
+[the method, limits and raw results](benchmarks/README.md), or run it yourself:
+
+```bash
+uv run benchmarks/table_retrieval.py --embed
 ```
 
 ---

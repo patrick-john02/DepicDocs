@@ -1,7 +1,14 @@
 # Releasing DepicDocs
 
 1. Pick the merge commit whose `pyproject.toml` version matches the intended tag. Update your local `main` and confirm that the commit is in its history, `uv.lock` agrees with the version, and all required CI checks passed on that exact commit. Between releases, keep `main` at the next development version and leave the pending changes under `[Unreleased]`.
-2. Create an annotated tag on the verified merge commit. For the historical dev2 hotfix, the intended commit is `aaa3a40`:
+2. Check the version that is merged on GitHub. Reading the local `pyproject.toml` is not enough, because it can contain uncommitted changes:
+
+   ```sh
+   git fetch origin
+   git show origin/main:pyproject.toml
+   ```
+
+   If the version does not match the intended tag, stop: the release pull request is not merged yet. Otherwise, create an annotated tag on the verified merge commit. For the historical dev2 hotfix, the intended commit is `aaa3a40`:
 
    ```sh
    git tag -a v0.2.0.dev2 aaa3a40 -m "DepicDocs 0.2.0.dev2"
@@ -17,6 +24,6 @@
 
 5. Publish the GitHub release. Mark development versions as pre-releases, then update consuming apps and verify their resolved commit and installed version.
 
-Tags are never moved or deleted. Mistakes are superseded by a new version. The historical `v0.2.0.dev1` tag points to `5caaf02`, installs `0.2.0.dev0`, and predates the C16 and C17 fixes.
+Tags are never moved or deleted. Mistakes are superseded by a new version. The historical `v0.2.0.dev1` tag points to `5caaf02`, installs `0.2.0.dev0`, and predates the C16 and C17 fixes. The `v0.2.0.dev4` and `v0.2.0.dev5` tags point to `25591f9`, install `0.2.0.dev3`, and are replaced by `v0.2.0.dev6`.
 
 Keep the `v*` tag ruleset active with updates and deletions restricted. Once the `ci-ok` job is visible on GitHub, make it the sole required status check on `main` and keep the pull request requirement in place.
