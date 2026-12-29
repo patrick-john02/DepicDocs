@@ -39,3 +39,6 @@ test.md
 output.md
 pH_soil_guide*.md
 soil_chunks.json
+
+# Benchmark downloads
+benchmarks/.cache/
