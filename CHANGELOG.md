@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0.dev3] - 2026-12-29
+
 ### Added
 
 - Provisional table IR, HTML and Markdown frontends, and a named serializer registry.
