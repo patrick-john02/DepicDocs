@@ -2,24 +2,21 @@
 
 ## [Unreleased]
 
-## [0.2.0.dev3] - 2026-12-29
+## [0.2.0.dev6] - 2026-12-29
 
 ### Added
 
-- Provisional table IR, HTML and Markdown frontends, and a named serializer registry.
-- Alternate search and display serializers for `TableFormatter`.
 - Repair profiles: `off`, `conservative` (default), and `aggressive`. Select one with
   `repair_profile=` or the CLI option `--repair-profile`.
 - `TableData.repairs`, and `table_repairs` and `table_repair_count` in chunk metadata, record
   the rows, columns, headers and values that normalization changed.
+- A table retrieval benchmark on Open-WikiTable, with results in the README.
 
 ### Changed
 
 - **Default table output changes.** The `conservative` profile no longer realigns sparse grids,
   guesses that a plain row is a header, or drops short label rows. Badly shifted PDF tables keep
   their generic `ColN` labels. Use `repair_profile="aggressive"` for the previous output.
-- Share the legacy table normalizer between the Markdown and HTML facades (C13).
-- `parse_html_table(...).raw_str` contains the exact stripped input HTML.
 
 ### Fixed
 
@@ -28,6 +25,28 @@
 - Carry a spanning parent header over the generic headers to its right when merging a bold
   sub-header row (C8).
 - Keep underscores inside header names such as `user_id`.
+
+## [0.2.0.dev4] and [0.2.0.dev5]
+
+Do not use. Both tags point at `25591f9`, which installs as `0.2.0.dev3` and failed the release
+guard. `0.2.0.dev6` replaces them.
+
+## [0.2.0.dev3] - 2026-12-29
+
+Tagged at `0d274c6`. It does not include the repair profiles.
+
+### Added
+
+- Provisional table IR, HTML and Markdown frontends, and a named serializer registry.
+- Alternate search and display serializers for `TableFormatter`.
+
+### Changed
+
+- Share the legacy table normalizer between the Markdown and HTML facades (C13).
+- `parse_html_table(...).raw_str` contains the exact stripped input HTML.
+
+### Fixed
+
 - Expand HTML spans and retain multi-row headers from `thead`. Emit nested tables as
   separate chunks with nesting depth and a parent reference (C4).
 - Preserve rows from every HTML body group and the footer in document order (C18).
